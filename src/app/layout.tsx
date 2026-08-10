@@ -1,10 +1,19 @@
 import type { Metadata } from "next";
+import {
+  defaultDescription,
+  defaultTitle,
+  keywords,
+} from "@/lib/seo";
+import { createMetadata, rootMetadata } from "@/lib/metadata";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "MrBilton — Every prompt from every video",
-  description:
-    "The full library of scripts, prompts and workflows from every video I post. Free. One email.",
+  ...rootMetadata(),
+  ...createMetadata({
+    title: defaultTitle,
+    description: defaultDescription,
+    keywords: [...keywords],
+  }),
 };
 
 export default function RootLayout({
@@ -14,6 +23,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        <link rel="author" href="/llms.txt" />
+      </head>
       <body>{children}</body>
     </html>
   );

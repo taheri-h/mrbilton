@@ -3,14 +3,14 @@ import { socialLinks } from "@/lib/site-data";
 
 export function TopBar() {
   return (
-    <div className="wrap topbar">
+    <header className="wrap topbar">
       <Link href="/" className="logo">
         Mr<span>.</span>Bilton
       </Link>
-      <div className="badge">
-        <span className="pulse" /> Updated after every video
-      </div>
-    </div>
+      <p className="badge">
+        <span className="pulse" aria-hidden="true" /> Updated after every video
+      </p>
+    </header>
   );
 }
 
@@ -21,28 +21,36 @@ export function Footer() {
         <Link href="/" className="logo">
           Mr<span>.</span>Bilton
         </Link>
-        <ul className="foot-links">
-          <li>
-            <a href={socialLinks.tiktok} target="_blank" rel="noreferrer">
-              TikTok
-            </a>
-          </li>
-          <li>
-            <a href={socialLinks.youtube} target="_blank" rel="noreferrer">
-              YouTube
-            </a>
-          </li>
-          <li>
-            <a href={socialLinks.x} target="_blank" rel="noreferrer">
-              X
-            </a>
-          </li>
-          <li>
-            <a href={socialLinks.linkedin} target="_blank" rel="noreferrer">
-              LinkedIn
-            </a>
-          </li>
-        </ul>
+        <nav aria-label="Social and site links">
+          <ul className="foot-links">
+            <li>
+              <a href={socialLinks.tiktok} target="_blank" rel="noreferrer">
+                TikTok
+              </a>
+            </li>
+            <li>
+              <a href={socialLinks.youtube} target="_blank" rel="noreferrer">
+                YouTube
+              </a>
+            </li>
+            <li>
+              <a href={socialLinks.x} target="_blank" rel="noreferrer">
+                X
+              </a>
+            </li>
+            <li>
+              <a href={socialLinks.linkedin} target="_blank" rel="noreferrer">
+                LinkedIn
+              </a>
+            </li>
+            <li>
+              <Link href="/llms.txt">LLMs.txt</Link>
+            </li>
+            <li>
+              <Link href="/#faq">FAQ</Link>
+            </li>
+          </ul>
+        </nav>
         <span className="foot-copy">© 2026 · Frankfurt, DE</span>
       </div>
     </footer>

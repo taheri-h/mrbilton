@@ -21,8 +21,18 @@ Open [http://localhost:3000](http://localhost:3000).
 | `RESEND_API_KEY` | From Resend dashboard. Without it, emails are logged to the server console (dev mode). |
 | `EMAIL_FROM` | Verified sender, e.g. `MrBilton <hello@mrbilton.com>` |
 | `LIBRARY_URL` | Link emailed for main library signup |
+| `NEXT_PUBLIC_SITE_URL` | Canonical domain for SEO, sitemap, and `llms.txt` (e.g. `https://mrbilton.com`) |
 
 Subscribers are appended to `data/subscribers.json` (gitignored).
+
+## SEO & AI discoverability
+
+- **`/sitemap.xml`** and **`/robots.txt`** (allows Google, Bing, GPTBot, Claude, Perplexity, etc.)
+- **`/llms.txt`** and **`/llms-full.txt`** for LLM / GEO crawlers
+- JSON-LD: `WebSite`, `Person`, `FAQPage`, `ItemList`, resource pages
+- Open Graph image, Twitter cards, canonical URLs, FAQ section on the homepage
+
+Set `NEXT_PUBLIC_SITE_URL` in production so canonical links match your live domain.
 
 ## Routes
 

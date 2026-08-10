@@ -1,7 +1,12 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { EmailCapture } from "@/components/EmailCapture";
+import { JsonLd } from "@/components/JsonLd";
 import { Footer, TopBar } from "@/components/SiteChrome";
+import { resourcePageJsonLd } from "@/lib/json-ld";
+import { createMetadata } from "@/lib/metadata";
+import { keywords } from "@/lib/seo";
 import { getResource } from "@/lib/site-data";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -11,14 +16,24 @@ export async function generateStaticParams() {
   return resources.map((r) => ({ slug: r.slug }));
 }
 
-export async function generateMetadata({ params }: Props) {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const resource = getResource(slug);
   if (!resource) return { title: "Not found" };
-  return {
-    title: `${resource.name} — MrBilton`,
-    description: resource.description,
-  };
+
+  const title = `${resource.name} — Free AI download | MrBilton`;
+  const description = `${resource.description} Get scripts and prompts by email. AI automation by MrBilton, Frankfurt.`;
+
+  return createMetadata({
+    title,
+    description,
+    path: `/resources/${slug}`,
+    keywords: [
+      ...keywords,
+      resource.name.toLowerCase(),
+      resource.free ? "free AI download" : "AI tools",
+    ],
+  });
 }
 
 export default async function ResourcePage({ params }: Props) {
@@ -42,30 +57,38 @@ export default async function ResourcePage({ params }: Props) {
 
   return (
     <>
-      <div className="glow" />
+      <JsonLd data={resourcePageJsonLd(slug)} />
+      <div className="glow" aria-hidden="true" />
       <TopBar />
 
-      <section className="wrap page-hero">
-        <Link href="/#resources" className="back-link">
-          ← All resources
-        </Link>
-        <div className="kicker">{resource.free ? "Free download" : "Paid resource"}</div>
-        <h1>{resource.name}</h1>
-        <p className="sub" style={{ textAlign: "left", margin: "0 0 32px" }}>
-          {resource.description} Enter your email and we&apos;ll send the{" "}
-          <strong>script, prompts, or access link</strong> straight to you — no
-          account, no paywall on email delivery.
-        </p>
+      <main id="main-content">
+        <article className="wrap page-hero">
+          <Link href="/#resources" className="back-link">
+            ← All resources
+          </Link>
+          <div className="kicker">
+            {resource.free ? "Free download" : "Paid resource"}
+          </div>
+          <h1>{resource.name}</h1>
+          <p className="sub" style={{ textAlign: "left", margin: "0 0 32px" }}>
+            {resource.description} Enter your email and we&apos;ll send the{" "}
+            <strong>script, prompts, or access link</strong> straight to you — no
+            account, no paywall on email delivery.
+          </p>
 
-        <EmailCapture
-          apiPath="/api/resource"
-          resourceSlug={resource.slug}
-          successTitle="CHECK YOUR INBOX."
-          successDesc={successDesc}
-        />
+          <EmailCapture
+            apiPath="/api/resource"
+            resourceSlug={resource.slug}
+            successTitle="CHECK YOUR INBOX."
+            successDesc={successDesc}
+          />
 
-        <div className="micro">AI automation · copy-paste ready · Frankfurt-built</div>
-      </section>
+          <div className="micro">
+            AI automation · copy-paste ready · Frankfurt-built ·{" "}
+            <Link href="/llms.txt">LLM site map</Link>
+          </div>
+        </article>
+      </main>
 
       <Footer />
     </>
