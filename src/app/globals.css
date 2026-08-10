@@ -812,3 +812,136 @@ footer {
   color: rgba(237, 235, 229, 0.45);
   margin: 0;
 }
+
+.library-page {
+  position: relative;
+  z-index: 10;
+  padding-top: 32px;
+  padding-bottom: 80px;
+}
+
+.library-gate-title,
+.library-title {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: clamp(36px, 6vw, 52px);
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.library-gate-intro,
+.library-intro {
+  font-size: 15px;
+  line-height: 1.75;
+  color: rgba(237, 235, 229, 0.42);
+  max-width: 520px;
+  margin-bottom: 28px;
+}
+
+.library-gate .micro {
+  text-align: center;
+}
+
+.library-head {
+  margin-bottom: 32px;
+}
+
+.library-list {
+  list-style: none;
+  border-top: 1px solid var(--border);
+}
+
+.library-item {
+  padding: 28px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.library-item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.library-tag {
+  font-family: "Space Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border-radius: 100px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.library-tag.prompt {
+  border-color: rgba(200, 255, 0, 0.25);
+  color: var(--acid);
+}
+
+.library-tag.script,
+.library-tag.workflow {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.library-video {
+  font-family: "Space Mono", monospace;
+  font-size: 9px;
+  color: var(--dim);
+  letter-spacing: 1px;
+}
+
+.library-item-title {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 24px;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.library-item-desc {
+  font-size: 14px;
+  line-height: 1.65;
+  color: rgba(237, 235, 229, 0.38);
+  margin-bottom: 14px;
+}
+
+.library-item-body {
+  font-family: "Space Mono", monospace;
+  font-size: 12px;
+  line-height: 1.7;
+  color: rgba(237, 235, 229, 0.72);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  margin: 0 0 12px;
+}
+
+.library-item-link,
+.library-open-link {
+  font-family: "Space Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--acid);
+  text-decoration: none;
+  display: inline-block;
+  margin-top: 12px;
+}
+
+.library-open-link {
+  margin-top: 18px;
+  padding: 12px 18px;
+  background: var(--acid);
+  color: var(--bg);
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+.library-item-link:hover,
+.library-open-link:hover {
+  color: var(--fg);
+  background: var(--fg);
+}

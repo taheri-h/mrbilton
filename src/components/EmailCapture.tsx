@@ -1,11 +1,13 @@
 "use client";
 
+import Link from "next/link";
 import {
   useEffect,
   useRef,
   useState,
   type ReactNode,
 } from "react";
+import { markSubscribed } from "@/lib/access";
 import { feedItems, stats } from "@/lib/site-data";
 
 const DEFAULT_SUCCESS_DESC = (
@@ -21,6 +23,7 @@ type Props = {
   resourceSlug?: string;
   successTitle?: string;
   successDesc?: ReactNode;
+  onSuccess?: () => void;
 };
 
 export function EmailCapture({
@@ -28,6 +31,7 @@ export function EmailCapture({
   resourceSlug,
   successTitle = "YOU'RE IN.",
   successDesc = DEFAULT_SUCCESS_DESC,
+  onSuccess,
 }: Props) {
   const [focused, setFocused] = useState(false);
   const [error, setError] = useState(false);
@@ -120,7 +124,9 @@ export function EmailCapture({
         setError(true);
         return;
       }
+      markSubscribed(v);
       setDone(true);
+      onSuccess?.();
     } catch {
       setError(true);
     } finally {
@@ -185,6 +191,11 @@ export function EmailCapture({
           <div className="done-mark">✓</div>
           <div className="done-title">{successTitle}</div>
           <div className="done-desc">{successDesc}</div>
+          {apiPath === "/api/subscribe" ? (
+            <Link href="/library" className="library-open-link">
+              Open the library →
+            </Link>
+          ) : null}
         </div>
       )}
     </div>

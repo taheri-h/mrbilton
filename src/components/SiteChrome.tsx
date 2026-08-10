@@ -44,6 +44,9 @@ export function Footer() {
               </a>
             </li>
             <li>
+              <Link href="/library">Library</Link>
+            </li>
+            <li>
               <Link href="/llms.txt">LLMs.txt</Link>
             </li>
             <li>

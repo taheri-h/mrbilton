@@ -34,9 +34,18 @@ Subscribers are appended to `data/subscribers.json` (gitignored).
 
 Set `NEXT_PUBLIC_SITE_URL` in production so canonical links match your live domain.
 
+## How it works
+
+1. **You maintain one list** — add every script/prompt in `src/lib/site-data.ts` → `libraryItems[]` (title, type, description, optional `body` text).
+2. **Visitor enters email** — on the homepage, `/library`, or a resource page.
+3. **Backend saves the email** — `data/subscribers.json` (your subscriber “database” on disk; export anytime or swap for Supabase/Postgres later).
+4. **Email is sent** — Resend sends the library link (`LIBRARY_URL`, default `/library`) or a resource download link.
+5. **Library unlocks in the browser** — after a valid signup, `/library` shows the full copy-paste list on that device (localStorage).
+
 ## Routes
 
 - `/` — Main library email capture
+- `/library` — Gated list of all prompts/scripts (email required)
 - `/resources/[slug]` — Per-resource download via email
 - `POST /api/subscribe` — Library signup
 - `POST /api/resource` — Resource delivery email

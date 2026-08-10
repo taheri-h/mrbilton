@@ -1,16 +1,81 @@
-export const feedItems = [
-  "The n8n workflow that runs my whole inbox",
-  "Claude prompt that writes 30 days of content",
-  "WhatsApp AI agent — full setup, no code",
-  "The prompt I use to find business ideas",
-  "Automating Stripe recovery with one script",
-  "How I generate 20 hooks in 60 seconds",
-  "Turning any PDF into a working AI agent",
+export type LibraryItemType = "prompt" | "script" | "workflow";
+
+export type LibraryItem = {
+  id: string;
+  title: string;
+  type: LibraryItemType;
+  description: string;
+  /** Prompt/script text shown after email unlock */
+  body?: string;
+  fromVideo?: string;
+  externalUrl?: string;
+};
+
+/** Master list: add every new script/prompt from your videos here. */
+export const libraryItems: LibraryItem[] = [
+  {
+    id: "inbox-n8n",
+    title: "The n8n workflow that runs my whole inbox",
+    type: "workflow",
+    description: "Auto-label, draft replies, and route VIP senders.",
+    fromVideo: "Inbox on autopilot",
+    body: `// Replace with your full n8n export or step list
+1. Gmail trigger → new email
+2. Claude node → classify + draft
+3. Slack notify if urgent`,
+  },
+  {
+    id: "claude-30d-content",
+    title: "Claude prompt that writes 30 days of content",
+    type: "prompt",
+    description: "One-shot system prompt for a month of posts from your offer.",
+    body: `You are my content strategist. My offer: [OFFER].
+Audience: [AUDIENCE]. Tone: direct, no fluff.
+Output 30 posts: hook + body + CTA. Formats: story, list, myth-bust.`,
+  },
+  {
+    id: "whatsapp-agent",
+    title: "WhatsApp AI agent — full setup, no code",
+    type: "workflow",
+    description: "Connect WhatsApp Business API to an AI reply flow.",
+    fromVideo: "WhatsApp agent",
+  },
+  {
+    id: "business-ideas-prompt",
+    title: "The prompt I use to find business ideas",
+    type: "prompt",
+    description: "Scores ideas on speed, margin, and AI leverage.",
+    body: `List 10 business ideas for [SKILL] + [MARKET].
+Score each 1–10 on: time-to-first-€, defensibility, automation potential.
+Return top 3 with first validation step this week.`,
+  },
+  {
+    id: "stripe-recovery",
+    title: "Automating Stripe recovery with one script",
+    type: "script",
+    description: "Webhook handler + email sequence for failed payments.",
+  },
+  {
+    id: "hooks-60s",
+    title: "How I generate 20 hooks in 60 seconds",
+    type: "prompt",
+    description: "Short-form hooks from one bullet list of outcomes.",
+    body: `Product: [X]. Outcome bullets: [paste].
+Generate 20 hooks under 12 words. Mix curiosity, proof, and contrarian.`,
+  },
+  {
+    id: "pdf-to-agent",
+    title: "Turning any PDF into a working AI agent",
+    type: "workflow",
+    description: "Ingest PDF → chunk → tool-calling agent with citations.",
+  },
 ];
 
+export const feedItems = libraryItems.map((item) => item.title);
+
 export const stats = {
-  prompts: 40,
-  workflows: 12,
+  prompts: libraryItems.filter((i) => i.type === "prompt").length,
+  workflows: libraryItems.filter((i) => i.type === "workflow").length,
 };
 
 export type Resource = {
