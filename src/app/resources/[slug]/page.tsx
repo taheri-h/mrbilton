@@ -3,11 +3,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { EmailCapture } from "@/components/EmailCapture";
 import { JsonLd } from "@/components/JsonLd";
+import { LibraryGate } from "@/components/LibraryGate";
 import { Footer, TopBar } from "@/components/SiteChrome";
 import { resourcePageJsonLd } from "@/lib/json-ld";
 import { createMetadata } from "@/lib/metadata";
 import { keywords } from "@/lib/seo";
-import { getResource } from "@/lib/site-data";
+import { getLibraryItem, getResource } from "@/lib/site-data";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -32,6 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       ...keywords,
       resource.name.toLowerCase(),
       resource.free ? "free AI download" : "AI tools",
+      "Claude prompts",
     ],
   });
 }
@@ -40,6 +42,10 @@ export default async function ResourcePage({ params }: Props) {
   const { slug } = await params;
   const resource = getResource(slug);
   if (!resource) notFound();
+
+  const scriptItem = resource.libraryItemId
+    ? getLibraryItem(resource.libraryItemId)
+    : undefined;
 
   const successDesc = resource.free ? (
     <>
@@ -67,21 +73,38 @@ export default async function ResourcePage({ params }: Props) {
             ← All resources
           </Link>
           <div className="kicker">
-            {resource.free ? "Free download" : "Paid resource"}
+            {resource.free ? "Free · email to unlock" : "Paid resource"}
           </div>
-          <h1>{resource.name}</h1>
-          <p className="sub" style={{ textAlign: "left", margin: "0 0 32px" }}>
-            {resource.description} Enter your email and we&apos;ll send the{" "}
-            <strong>script, prompts, or access link</strong> straight to you — no
-            account, no paywall on email delivery.
-          </p>
 
-          <EmailCapture
-            apiPath="/api/resource"
-            resourceSlug={resource.slug}
-            successTitle="CHECK YOUR INBOX."
-            successDesc={successDesc}
-          />
+          {scriptItem ? (
+            <LibraryGate
+              items={[scriptItem]}
+              apiPath="/api/resource"
+              resourceSlug={resource.slug}
+              title={resource.name}
+              compact
+              intro={`${resource.description} Enter your email free — full guide unlocks on this page and we send you the link for later.`}
+            />
+          ) : (
+            <>
+              <h1>{resource.name}</h1>
+              <p
+                className="sub"
+                style={{ textAlign: "left", margin: "0 0 32px" }}
+              >
+                {resource.description} Enter your email and we&apos;ll send the{" "}
+                <strong>script, prompts, or access link</strong> straight to you
+                — no account, no paywall on email delivery.
+              </p>
+
+              <EmailCapture
+                apiPath="/api/resource"
+                resourceSlug={resource.slug}
+                successTitle="CHECK YOUR INBOX."
+                successDesc={successDesc}
+              />
+            </>
+          )}
 
           <div className="micro">
             AI automation · copy-paste ready · Frankfurt-built ·{" "}
