@@ -2,7 +2,7 @@ import { faqHeading, faqIntro, faqs } from "@/lib/seo";
 
 export function FaqSection() {
   return (
-    <section className="wrap faq" id="faq" aria-labelledby="faq-heading">
+    <section className="faq min-faq" id="faq" aria-labelledby="faq-heading">
       <h2 id="faq-heading" className="faq-title">
         {faqHeading}
       </h2>

@@ -2,20 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { EmailCapture } from "@/components/EmailCapture";
 import { FaqSection } from "@/components/FaqSection";
-import { GitHubActivity } from "@/components/GitHubActivity";
 import { JsonLd } from "@/components/JsonLd";
-import { ResourcesSection } from "@/components/ResourcesSection";
-import { RevealOnScroll } from "@/components/RevealOnScroll";
 import { Footer, TopBar } from "@/components/SiteChrome";
 import { homePageJsonLd } from "@/lib/json-ld";
 import { createMetadata } from "@/lib/metadata";
-import {
-  isPlaceholder,
-  linkHost,
-  profile,
-  startups,
-  type Startup,
-} from "@/lib/profile";
+import { profile } from "@/lib/profile";
 import { defaultDescription, defaultTitle, keywords } from "@/lib/seo";
 
 export const metadata: Metadata = createMetadata({
@@ -38,96 +29,26 @@ function PhotoSlot() {
   );
 }
 
-function StartupCard({ startup }: { startup: Startup }) {
-  const className = `startup-card${startup.earlier ? " earlier" : ""}`;
-  const body = (
-    <>
-      <div className="startup-top">
-        <h3 className="startup-name">{startup.name}</h3>
-        <span
-          className={`status-badge${isPlaceholder(startup.status) ? " placeholder" : ""}`}
-        >
-          {startup.status}
-        </span>
-      </div>
-      <p
-        className={`startup-summary${isPlaceholder(startup.summary) ? " placeholder-copy" : ""}`}
-      >
-        {startup.summary}
-      </p>
-      {startup.detail ? <p className="startup-detail">{startup.detail}</p> : null}
-      {startup.metric ? (
-        <p
-          className={`startup-metric${isPlaceholder(startup.metric) ? " placeholder-copy" : ""}`}
-        >
-          {startup.metric}
-        </p>
-      ) : null}
-      {startup.href ? (
-        <p className="startup-link">{linkHost(startup.href)}</p>
-      ) : startup.missingLink ? (
-        <p className="startup-link">{startup.missingLink}</p>
-      ) : null}
-    </>
-  );
-
-  if (!startup.href) {
-    return <article className={className}>{body}</article>;
-  }
-
-  return (
-    <a className={className} href={startup.href} target="_blank" rel="noreferrer">
-      {body}
-    </a>
-  );
-}
-
-function MarqueeSet({ copy }: { copy: string }) {
-  return (
-    <div className="marquee-set">
-      {profile.domains.map((domain) => (
-        <span key={`${copy}-${domain}`} className="marquee-item">
-          {domain}
-        </span>
-      ))}
-    </div>
-  );
-}
-
-function DomainMarquee() {
-  return (
-    <div className="marquee">
-      <p className="visually-hidden">{profile.domains.join(", ")}</p>
-      <div className="marquee-track" aria-hidden="true">
-        <MarqueeSet copy="a" />
-        <MarqueeSet copy="b" />
-      </div>
-    </div>
-  );
-}
-
 export default function HomePage() {
-  const x = profile.building.x;
-  const linkedIn = profile.socials.find((social) => social.label === "LinkedIn");
-  const xSocial = profile.socials.find((social) => social.label === "X");
+  const linkedIn = profile.socials.find((s) => s.label === "LinkedIn");
+  const xSocial = profile.socials.find((s) => s.label === "X");
 
   return (
     <>
       <JsonLd data={homePageJsonLd()} />
-      <div className="glow" aria-hidden="true" />
       <TopBar note={profile.navNote} />
 
-      <RevealOnScroll>
-      <main id="main-content">
-        <section className="wrap hook-block rv" aria-labelledby="hero-heading">
+      <main id="main-content" className="founder-min">
+        <section className="wrap min-hero" aria-labelledby="hero-heading">
           <PhotoSlot />
-          <div>
+          <div className="min-hero-copy">
             <p className="name-kicker">{profile.fullName}</p>
             <h1 id="hero-heading" className="name-big">
               {profile.shortName}
             </h1>
             <p className="hook-line">{profile.hook}</p>
-            <ul className="social-row">
+            <p className="quiet-line">{profile.quietLine}</p>
+            <ul className="link-row">
               {profile.socials.map((social) => (
                 <li key={social.href}>
                   <a href={social.href} target="_blank" rel="me noreferrer">
@@ -139,70 +60,51 @@ export default function HomePage() {
           </div>
         </section>
 
-        <DomainMarquee />
-
-        <section className="proof rv" aria-labelledby="record-heading">
-          <h2 id="record-heading" className="visually-hidden">
-            {profile.proof.heading}
+        <section
+          className="wrap min-section"
+          id="ventures"
+          aria-labelledby="ventures-heading"
+        >
+          <h2 id="ventures-heading" className="min-h2">
+            {profile.ventures.heading}
           </h2>
-          <div className="wrap proof-grid">
-            {profile.proof.stats.map((stat) => (
-              <div className="pcell" key={stat.label}>
-                <div className="pnum">{stat.value}</div>
-                <div className="plabel">{stat.label}</div>
-              </div>
-            ))}
-          </div>
-          <p className="wrap record-note">
-            {profile.proof.cities}. {profile.proof.school} {profile.proof.cohort}
+          <p className="min-lead">
+            <a href={profile.fynteq.href} target="_blank" rel="noreferrer">
+              {profile.fynteq.linkLabel}
+            </a>
+            . {profile.fynteq.body}
           </p>
-        </section>
-
-        <section
-          className="wrap founder-section rv"
-          id="startups"
-          aria-labelledby="startups-heading"
-        >
-          <h2 id="startups-heading" className="section-label">
-            {profile.startups.heading}
-          </h2>
-          {profile.startups.note ? (
-            <p className="section-note">{profile.startups.note}</p>
-          ) : null}
-          <div className="startup-grid">
-            {startups.map((startup) => (
-              <StartupCard key={startup.name} startup={startup} />
+          <p className="min-note">{profile.ventures.intro}</p>
+          <ul className="venture-lines">
+            {profile.ventures.current.map((venture) => (
+              <li key={venture.name}>
+                <a href={venture.href} target="_blank" rel="noreferrer">
+                  {venture.name}
+                </a>
+                <span>{venture.line}</span>
+              </li>
             ))}
-          </div>
-        </section>
-
-        <section
-          className="wrap founder-section rv"
-          id="principles"
-          aria-labelledby="principles-heading"
-        >
-          <h2 id="principles-heading" className="section-label">
-            {profile.principles.heading}
-          </h2>
-          <div className="principle-grid">
-            {profile.principles.items.map((item) => (
-              <article className="principle" key={item.title}>
-                <h3>{item.title}</h3>
-                <p>{item.body}</p>
-              </article>
+          </ul>
+          <ol className="changelog" aria-label="Ventures changelog v1 to v7">
+            {profile.changelog.entries.map((entry) => (
+              <li key={entry.mark}>
+                <span className="changelog-mark">{entry.mark}</span>
+                <span className="changelog-title">{entry.title}</span>
+                <span className="changelog-meta">{entry.meta}</span>
+              </li>
             ))}
-          </div>
+          </ol>
         </section>
 
         <section
-          className="wrap founder-section rv"
+          className="wrap min-section"
           id="story"
           aria-labelledby="story-heading"
         >
-          <h2 id="story-heading" className="section-label">
+          <h2 id="story-heading" className="min-h2">
             {profile.story.heading}
           </h2>
-          <ul className="story-list">
+          <ul className="story-min">
             {profile.story.lines.map((line) => (
               <li key={line}>{line}</li>
             ))}
@@ -210,151 +112,76 @@ export default function HomePage() {
         </section>
 
         <section
-          className="wrap founder-section rv"
-          id="log"
-          aria-labelledby="log-heading"
+          className="wrap min-section"
+          id="how"
+          aria-labelledby="how-heading"
         >
-          <h2 id="log-heading" className="section-label">
-            {profile.log.heading}
+          <h2 id="how-heading" className="min-h2">
+            {profile.principles.heading}
           </h2>
-          <p className="section-note">{profile.log.note}</p>
-          <ol className="log-list">
-            {profile.log.entries.map((entry) => (
-              <li className="log-item" key={`${entry.mark}-${entry.title}`}>
-                <span
-                  className={`log-mark${entry.mark.startsWith("v") ? " is-version" : ""}`}
-                >
-                  {entry.mark}
-                </span>
-                <div>
-                  <div className="log-head">
-                    <h3>{entry.title}</h3>
-                    <span>{entry.meta}</span>
-                  </div>
-                  <p>{entry.text}</p>
-                </div>
+          <ul className="principles-min">
+            {profile.principles.items.map((item) => (
+              <li key={item.title}>
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
               </li>
-            ))}
-          </ol>
-        </section>
-
-        <section
-          className="wrap founder-section rv"
-          id="stack"
-          aria-labelledby="stack-heading"
-        >
-          <h2 id="stack-heading" className="section-label">
-            {profile.stack.heading}
-          </h2>
-          <ul className="stack-row">
-            {profile.stack.items.map((item) => (
-              <li key={item}>{item}</li>
             ))}
           </ul>
         </section>
 
         <section
-          className="wrap founder-section rv"
-          id="building"
-          aria-labelledby="building-heading"
-        >
-          <h2 id="building-heading" className="section-label">
-            {profile.building.heading}
-          </h2>
-          <p className="section-note">{profile.building.intro}</p>
-          <div className="build-grid">
-            <GitHubActivity />
-            <article className="panel" aria-labelledby="x-heading">
-              <h3 id="x-heading" className="panel-title">
-                {x.heading}
-              </h3>
-              <p className="panel-copy">{x.body}</p>
-              <a
-                className="text-link"
-                href={x.href}
-                target="_blank"
-                rel="me noreferrer"
-              >
-                {x.linkLabel}
-              </a>
-            </article>
-          </div>
-        </section>
-
-        <section
-          className="wrap founder-section rv"
+          className="wrap min-section"
           id={profile.library.id}
-          aria-labelledby="library-heading"
+          aria-labelledby="build-heading"
         >
-          <p className="kicker library-kicker">{profile.library.kicker}</p>
-          <h2 id="library-heading" className="section-label">
-            {profile.library.heading}
+          <h2 id="build-heading" className="min-h2">
+            {profile.build.heading}
           </h2>
-          <p className="section-note library-lead">{profile.library.body}</p>
-          <EmailCapture />
-          <p className="micro library-micro">{profile.library.micro}</p>
-          <p className="library-open">
-            <Link href="/library">{profile.library.openLabel}</Link>
+          <p className="min-lead">{profile.build.body}</p>
+          <p className="min-links">
+            <a href={profile.build.github.href} target="_blank" rel="me noreferrer">
+              {profile.build.github.label}
+            </a>
+            <span aria-hidden="true"> · </span>
+            <a href={profile.build.x.href} target="_blank" rel="me noreferrer">
+              {profile.build.x.label}
+            </a>
+            <span aria-hidden="true"> · </span>
+            <Link href="/library">{profile.build.libraryLabel}</Link>
           </p>
-          <ResourcesSection
-            title={profile.library.resourcesTitle}
-            note={profile.library.resourcesNote}
-          />
+          <div className="min-capture">
+            <EmailCapture />
+          </div>
+          <p className="min-micro">{profile.build.libraryMicro}</p>
         </section>
 
         <section
-          className="wrap founder-section rv"
-          id="personal"
-          aria-labelledby="personal-heading"
+          className="wrap min-section"
+          id="contact"
+          aria-labelledby="contact-heading"
         >
-          <h2 id="personal-heading" className="section-label">
-            {profile.personal.heading}
+          <h2 id="contact-heading" className="min-h2">
+            {profile.contact.heading}
           </h2>
-          <ul className="story-list">
-            {profile.personal.lines.map((line) => (
-              <li
-                key={line}
-                className={isPlaceholder(line) ? "placeholder-copy" : undefined}
-              >
-                {line}
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section
-          className="wrap founder-section rv"
-          id="follow"
-          aria-labelledby="follow-heading"
-        >
-          <h2 id="follow-heading" className="section-label">
-            {profile.follow.heading}
-          </h2>
-          <p className="section-note">{profile.follow.body}</p>
-          <ul className="social-row follow-row">
+          <p className="min-lead">{profile.contact.body}</p>
+          <p className="min-links">
             {linkedIn ? (
-              <li>
-                <a href={linkedIn.href} target="_blank" rel="me noreferrer">
-                  {linkedIn.label}
-                </a>
-              </li>
+              <a href={linkedIn.href} target="_blank" rel="me noreferrer">
+                LinkedIn
+              </a>
             ) : null}
+            {linkedIn && xSocial ? <span aria-hidden="true"> · </span> : null}
             {xSocial ? (
-              <li>
-                <a href={xSocial.href} target="_blank" rel="me noreferrer">
-                  {xSocial.label}
-                </a>
-              </li>
+              <a href={xSocial.href} target="_blank" rel="me noreferrer">
+                X
+              </a>
             ) : null}
-          </ul>
-          <p className="follow-mail">
+            <span aria-hidden="true"> · </span>
             <a href={`mailto:${profile.email}`}>{profile.email}</a>
           </p>
+          <FaqSection />
         </section>
-
-        <FaqSection />
       </main>
-      </RevealOnScroll>
 
       <Footer />
     </>

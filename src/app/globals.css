@@ -1730,3 +1730,267 @@ button:focus-visible {
     font-size: clamp(84px, 24vw, 120px);
   }
 }
+
+/* Disruptive minimal founder homepage */
+.founder-min .glow {
+  display: none;
+}
+
+.founder-min {
+  position: relative;
+  z-index: 10;
+}
+
+.min-hero {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 56px;
+  align-items: start;
+  padding-top: 48px;
+  padding-bottom: 88px;
+}
+
+.min-hero .photo-img {
+  width: 220px;
+  border-radius: 16px;
+}
+
+.min-section {
+  padding-bottom: 104px;
+  max-width: 40rem;
+}
+
+.min-h2 {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: clamp(40px, 7vw, 64px);
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  line-height: 0.9;
+  margin: 0 0 28px;
+}
+
+.min-lead,
+.min-note,
+.min-micro {
+  font-size: 17px;
+  line-height: 1.55;
+  color: rgba(237, 235, 229, 0.78);
+  margin: 0 0 20px;
+}
+
+.min-note {
+  font-size: 14px;
+  color: rgba(237, 235, 229, 0.5);
+  margin-bottom: 28px;
+}
+
+.min-micro {
+  font-size: 13px;
+  color: rgba(237, 235, 229, 0.45);
+  margin-top: 12px;
+  margin-bottom: 0;
+}
+
+.quiet-line {
+  margin-top: 20px;
+  font-family: "Space Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(237, 235, 229, 0.42);
+}
+
+.link-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 22px;
+  margin-top: 32px;
+  padding: 0;
+  list-style: none;
+}
+
+.link-row a,
+.min-links a {
+  font-family: "Space Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.link-row a:hover,
+.min-links a:hover {
+  color: var(--acid);
+}
+
+.min-links {
+  margin: 0 0 28px;
+  font-size: 14px;
+}
+
+.venture-lines {
+  list-style: none;
+  margin: 0 0 48px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.venture-lines a {
+  display: block;
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 32px;
+  letter-spacing: 0.5px;
+  color: var(--acid);
+  text-decoration: none;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.venture-lines a:hover {
+  color: var(--fg);
+}
+
+.venture-lines span {
+  display: block;
+  font-size: 16px;
+  line-height: 1.5;
+  color: rgba(237, 235, 229, 0.72);
+}
+
+.changelog {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border);
+}
+
+.changelog li {
+  display: grid;
+  grid-template-columns: 3rem 1fr auto;
+  gap: 12px 20px;
+  align-items: baseline;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 15px;
+}
+
+.changelog-mark {
+  font-family: "Space Mono", monospace;
+  font-size: 12px;
+  color: var(--acid);
+}
+
+.changelog-title {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 26px;
+  letter-spacing: 0.4px;
+  line-height: 1;
+}
+
+.changelog-meta {
+  font-family: "Space Mono", monospace;
+  font-size: 11px;
+  color: rgba(237, 235, 229, 0.45);
+  text-align: right;
+}
+
+.story-min,
+.principles-min {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.story-min li {
+  font-size: 18px;
+  line-height: 1.5;
+  color: rgba(237, 235, 229, 0.85);
+}
+
+.principles-min li h3 {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 28px;
+  font-weight: 400;
+  letter-spacing: 0.4px;
+  margin: 0 0 6px;
+  line-height: 1;
+}
+
+.principles-min li p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: rgba(237, 235, 229, 0.72);
+}
+
+.min-capture .pbox {
+  margin: 0;
+  max-width: none;
+}
+
+.min-faq {
+  margin-top: 48px;
+  padding-top: 0;
+  max-width: none;
+}
+
+.min-faq .faq-title {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+.min-faq .faq-intro {
+  font-size: 14px;
+  margin-bottom: 24px;
+  color: rgba(237, 235, 229, 0.5);
+}
+
+.min-faq .faq-item {
+  border-top: 1px solid var(--border);
+  padding: 16px 0;
+}
+
+.min-faq .faq-item dt {
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+
+.min-faq .faq-item dd {
+  font-size: 15px;
+  line-height: 1.55;
+  color: rgba(237, 235, 229, 0.72);
+  margin: 0;
+}
+
+@media (max-width: 720px) {
+  .min-hero {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-bottom: 64px;
+  }
+
+  .min-hero .photo-img {
+    width: 160px;
+  }
+
+  .min-section {
+    padding-bottom: 72px;
+  }
+
+  .changelog li {
+    grid-template-columns: 2.5rem 1fr;
+  }
+
+  .changelog-meta {
+    grid-column: 2;
+    text-align: left;
+    margin-top: -4px;
+  }
+}
