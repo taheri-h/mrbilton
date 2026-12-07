@@ -6,18 +6,23 @@ import {
   defaultTitle,
   faqs,
   getSiteUrl,
+  organizations,
+  personSameAs,
   siteName,
 } from "@/lib/seo";
 
-function startupDescription(summary: string, earlier?: boolean): string {
-  if (summary.trim().toLowerCase().startsWith("todo")) {
-    return earlier ? "Earlier project." : summary;
-  }
-  return summary;
-}
-
 export function homePageJsonLd() {
   const url = getSiteUrl();
+  const personId = `${url}/#person`;
+
+  const orgNodes = organizations.map((org) => ({
+    "@type": "Organization" as const,
+    "@id": `${url}/#org-${org.name.toLowerCase()}`,
+    name: org.name,
+    url: org.url,
+    description: org.description,
+    founder: { "@id": personId },
+  }));
 
   return [
     {
@@ -27,7 +32,17 @@ export function homePageJsonLd() {
       name: siteName,
       description: defaultDescription,
       inLanguage: "en",
-      publisher: { "@id": `${url}/#person` },
+      publisher: { "@id": personId },
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": `${url}/#profilepage`,
+      url,
+      name: defaultTitle,
+      description: defaultDescription,
+      inLanguage: "en",
+      isPartOf: { "@id": `${url}/#website` },
+      mainEntity: { "@id": personId },
     },
     {
       "@type": "WebPage",
@@ -35,21 +50,25 @@ export function homePageJsonLd() {
       url,
       name: defaultTitle,
       isPartOf: { "@id": `${url}/#website` },
-      about: { "@id": `${url}/#person` },
+      about: { "@id": personId },
       description: defaultDescription,
       inLanguage: "en",
     },
     {
       "@type": "Person",
-      "@id": `${url}/#person`,
+      "@id": personId,
       name: profile.fullName,
-      alternateName: [profile.shortName, profile.legalName, profile.brand],
+      alternateName: [
+        profile.legalName,
+        profile.shortName,
+        profile.brand,
+      ],
       url,
       email: profile.email,
       jobTitle: profile.role,
-      description: profile.hook,
+      description: defaultDescription,
       image: absoluteUrl(profile.photo.src),
-      sameAs: profile.socials.map((social) => social.href),
+      sameAs: personSameAs(),
       address: {
         "@type": "PostalAddress",
         addressLocality: profile.city,
@@ -69,25 +88,27 @@ export function homePageJsonLd() {
         name: profile.alumniOf,
       },
       knowsAbout: [
+        "Realto",
+        "Rackz",
+        "Prokura",
+        "Fynteq",
         "AI-native products",
         "Agentic products",
-        "Artificial intelligence",
-        "AI agents",
-        "Fintech",
         "Payments",
         "PropTech",
       ],
     },
+    ...orgNodes,
     {
       "@type": "ItemList",
       "@id": `${url}/#startups`,
-      name: "Startups",
+      name: "Ventures",
       itemListElement: startups.map((startup, index) => ({
         "@type": "ListItem",
         position: index + 1,
         name: startup.name,
         ...(startup.href ? { url: startup.href } : {}),
-        description: startupDescription(startup.summary, startup.earlier),
+        description: startup.summary,
       })),
     },
     {

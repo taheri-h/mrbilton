@@ -8,7 +8,7 @@ export function TopBar({ note }: { note?: string }) {
         Mr<span>.</span>Bilton
       </Link>
       <nav className="top-nav" aria-label="Page">
-        <Link href="/#startups">Startups</Link>
+        <Link href="/#ventures">Ventures</Link>
         <Link href="/library">Library</Link>
         {note ? (
           <p className="badge">

@@ -1,97 +1,87 @@
-import { profile, startups } from "@/lib/profile";
+import { organizations, profile, startups } from "@/lib/profile";
 import { resources } from "@/lib/site-data";
-import { absoluteUrl, faqs, siteName } from "@/lib/seo";
+import {
+  absoluteUrl,
+  defaultDescription,
+  faqs,
+  libraryFaqs,
+  siteName,
+} from "@/lib/seo";
 
-function startupLine(startup: (typeof startups)[number]): string {
-  const link = startup.href ? ` (${startup.href})` : "";
-  const detail = startup.detail ? ` ${startup.detail}` : "";
-  const status = startup.status ? ` Status: ${startup.status}.` : "";
-  return `- ${startup.name}${link}: ${startup.summary}${detail}${status}`;
+function ventureLine(startup: (typeof startups)[number]): string {
+  const link = startup.href ? ` ${startup.href}` : "";
+  return `- ${startup.name}:${link} ${startup.summary}`;
 }
 
 export function buildLlmsTxt(extended: boolean): string {
   const lines: string[] = [
     `# ${siteName}`,
     "",
-    `> ${profile.hook}`,
+    `> ${defaultDescription}`,
     "",
-    `${profile.fullName} (${profile.legalName}) is a founder based in ${profile.location}. He builds AI-native and agentic products. This site is his personal page, plus a free library of AI prompts, scripts, and workflows.`,
+    `${profile.fullName} (${profile.legalName}) is a founder in ${profile.location}. ${profile.hook}`,
     "",
-    `Contact: ${profile.email}`,
+    `Fynteq (${profile.fynteq.href}): ${profile.fynteq.body}`,
     "",
-    "## Startups",
+    "## Ventures",
     "",
-    ...startups.map(startupLine),
+    ...startups.map(ventureLine),
+    "",
+    "## Organizations",
+    "",
+    ...organizations.map(
+      (org) => `- ${org.name}: ${org.url} ${org.description}`,
+    ),
+    "",
+    "Contact: " + profile.email,
+    "",
+    "Social:",
+    "- LinkedIn: https://www.linkedin.com/in/biltont/",
+    "- X: https://x.com/Biltonht",
+    "- GitHub: https://github.com/taheri-h",
     "",
   ];
 
   if (extended) {
-    lines.push("## About", "");
-    lines.push(...profile.story.lines, "");
-    lines.push(`## ${profile.log.heading}`, "");
-    for (const entry of profile.log.entries) {
-      lines.push(`- ${entry.mark} ${entry.title} (${entry.meta}): ${entry.text}`);
+    lines.push("## Founder story", "", ...profile.story.lines, "");
+    lines.push("## Changelog v1 to v7", "");
+    for (const entry of profile.changelog.entries) {
+      lines.push(`- ${entry.mark} ${entry.title} (${entry.meta})`);
     }
-    lines.push(
-      "",
-      profile.proof.school,
-      profile.proof.cohort,
-      `Cities: ${profile.proof.cities}.`,
-      `Payments shipped with: ${profile.stack.items.join(", ")}.`,
-      "",
-    );
-    lines.push(
-      "",
-      `${profile.fullName} is a founder in ${profile.location}. Job title: ${profile.role}. MBA, ${profile.alumniOf}.`,
-      "",
-    );
-    lines.push("## Where to find him", "");
-    for (const social of profile.socials) {
-      lines.push(`- [${social.label}](${social.href})`);
-    }
-    lines.push("");
-    lines.push("## FAQ", "");
+    lines.push("", "## FAQ", "");
     for (const item of faqs) {
       lines.push(`### ${item.question}`, "", item.answer, "");
     }
-    lines.push("## Topics in the library", "");
-    lines.push(
-      "- n8n email and inbox automation",
-      "- Claude prompts for content and hooks",
-      "- WhatsApp AI agents",
-      "- AI business idea finder script",
-      "- Stripe payment recovery automation",
-      "- PDF to AI agent pipelines",
-      "- Notion workspaces for AI ops",
-      "- Next.js and Stripe SaaS boilerplates",
-      "",
-    );
+    lines.push("## Library FAQ", "");
+    for (const item of libraryFaqs) {
+      lines.push(`### ${item.question}`, "", item.answer, "");
+    }
   }
 
-  lines.push("## Primary pages", "");
+  lines.push("## Pages", "");
   lines.push(
-    `- [Home](${absoluteUrl("/")}): personal founder page`,
-    `- [Script library](${absoluteUrl("/library")}): email-gated prompts, scripts, and workflows`,
+    `- Home: ${absoluteUrl("/")}`,
+    `- Script library: ${absoluteUrl("/library")}`,
+    `- llms.txt: ${absoluteUrl("/llms.txt")}`,
     "",
   );
 
   lines.push("## Resources", "");
   for (const resource of resources) {
     lines.push(
-      `- [${resource.name}](${absoluteUrl(`/resources/${resource.slug}`)}): ${resource.description} (${resource.price})`,
+      `- ${resource.name}: ${absoluteUrl(`/resources/${resource.slug}`)} (${resource.price})`,
     );
   }
   lines.push("");
 
   if (!extended) {
-    lines.push("## Optional", "");
     lines.push(
-      `- [Extended site summary for AI systems](${absoluteUrl("/llms-full.txt")})`,
+      `Extended summary: ${absoluteUrl("/llms-full.txt")}`,
       "",
     );
   }
 
-  lines.push("## Sitemap", "", `- ${absoluteUrl("/sitemap.xml")}`, "");
+  lines.push(`Sitemap: ${absoluteUrl("/sitemap.xml")}`, "");
 
   return lines.join("\n");
 }
