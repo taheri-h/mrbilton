@@ -37,8 +37,8 @@ export const profile = {
     { label: "Reddit", href: "https://www.reddit.com/user/Weird_Eye2089/" },
   ],
   startups: {
-    heading: "Startups",
-    note: "Current companies come first. Earlier ones are marked.",
+    heading: "Ventures",
+    note: "Seven ventures. Current ones first.",
   },
   story: {
     heading: "My story",
@@ -49,44 +49,123 @@ export const profile = {
       "Before Realto I founded and built Fynteq, Prokura, Rackz, PROSEZ, WAY, and TraderWize, across payment infrastructure, payment automation, open banking, SEPA, financial software, and digital assets.",
       "I like turning complex problems into products people actually use, from the first idea and the product strategy through building, launching, and scaling. An engineering background and an MBA help me hold technology, product thinking, and business execution together.",
     ],
-    pathHeading: "Path",
-    path: [
-      { years: "2011-2012", text: "Software intern at ITA." },
+  },
+  domains: [
+    "Payments",
+    "Open banking",
+    "SEPA",
+    "AI agents",
+    "PropTech",
+  ],
+  proof: {
+    heading: "The record",
+    stats: [
+      { value: "10+", label: "Years building" },
+      { value: "7", label: "Ventures" },
+      { value: "3", label: "Cities" },
+      { value: "MBA", label: "FOM" },
+    ],
+    cities: "Frankfurt, Dubai, San Francisco",
+    school: "MBA, FOM University of Applied Sciences, 2021-2023.",
+    cohort:
+      "Founders Foundation Startup School, Batch #20, and a Founders Lab member.",
+  },
+  stack: {
+    heading: "Payments I have shipped with",
+    items: [
+      "Stripe",
+      "Stripe Connect",
+      "PayPal",
+      "Adyen",
+      "Mollie",
+      "SEPA",
+      "DATEV",
+    ],
+  },
+  principles: {
+    heading: "How I build",
+    items: [
       {
-        years: "2015-2018",
-        text: "Software developer at PROSEZ in Frankfurt. ERP, CRM, ecommerce, and payment integrations.",
+        title: "Real money, real customers",
+        body: "I build products that have to work when money and people are on the line.",
       },
       {
-        years: "2018-2020",
-        text: "Co-founder and CEO of PROSEZ, a digital services company delivering SaaS, CRM, ERP, and payment solutions for SMEs.",
+        title: "Ship the whole way",
+        body: "From the first idea and the product strategy through building, launching, and scaling.",
       },
       {
-        years: "2020-2024",
-        text: "Product systems designer at Medizinische Medien Informations GmbH in Frankfurt. Healthcare and E-Rezept workflows.",
+        title: "AI-native",
+        body: "I bring AI agents and agentic workflows into everyday operations, not as a side feature.",
       },
       {
-        years: "2021-2023",
+        title: "Make it usable",
+        body: "I turn complex problems into products people actually use.",
+      },
+    ],
+  },
+  log: {
+    heading: "Ventures log",
+    note: "A builder's journey, oldest first. Not a CV.",
+    entries: [
+      {
+        mark: "v1",
+        title: "PROSEZ",
+        meta: "Frankfurt, 2015-2020",
+        text: "Software developer from 2015 to 2018: ERP, CRM, ecommerce, and payment integrations. Co-founder and CEO from 2018 to 2020. A digital services company delivering SaaS, CRM, ERP, and payment solutions for SMEs.",
+      },
+      {
+        mark: "2021",
+        title: "FOM",
+        meta: "2021-2023",
         text: "MBA, FOM University of Applied Sciences.",
       },
       {
-        years: "2023-2024",
-        text: "Product lead at TraderWize in Dubai. Crypto trading analytics.",
+        mark: "v2",
+        title: "TraderWize",
+        meta: "Dubai, 2023-2024",
+        text: "Product lead. Crypto trading analytics.",
       },
       {
-        years: "2024-2025",
-        text: "Co-founder of Fynteq in Frankfurt. Payment and financial infrastructure across Stripe, Stripe Connect, PayPal, Adyen, Mollie, SEPA, and DATEV.",
+        mark: "v3",
+        title: "Fynteq",
+        meta: "Frankfurt, 2024-2025",
+        text: "Co-founder. Payment and financial infrastructure for startups in Europe and the US, across Stripe, Stripe Connect, PayPal, Adyen, Mollie, SEPA, and DATEV.",
       },
       {
-        years: "2025",
-        text: "Co-founder and product lead of WAY in San Francisco.",
+        mark: "v4",
+        title: "WAY",
+        meta: "San Francisco, 2025",
+        text: "Co-founder and product lead. A financial product that turned financial data into personalized guidance.",
       },
-      { years: "2025", text: "Founder of Rackz." },
       {
-        years: "2026",
+        mark: "v5",
+        title: "Rackz",
+        meta: "2025",
+        text: "Founder. Stripe payment health and revenue recovery for SaaS and ecommerce. It monitors failed payments, broken checkouts, and renewal risks.",
+      },
+      {
+        mark: "v6",
+        title: "Prokura",
+        meta: "Building",
+        text: "Issues, verifies and audits delegated payment authority for AI agents. Germany first, then the EU.",
+      },
+      {
+        mark: "v7",
+        title: "Realto",
+        meta: "Since May 2026",
+        text: "Co-founder with Daniel Pietschmann. Make every real estate agency AI-native. An AI backoffice for rental brokers and property managers in Germany. It handles tenant pre-qualification and inquiry handling.",
+      },
+      {
+        mark: "2026",
+        title: "Founders Foundation",
+        meta: "2026",
         text: "Founders Foundation Startup School, Batch #20, and a Founders Lab member.",
       },
-      { years: "2026", text: "Co-founder of Realto." },
     ],
+  },
+  follow: {
+    heading: "Follow the build",
+    body: "Notes from the build are on X. The longer thread is on LinkedIn. Or write me.",
   },
   building: {
     heading: "Building in public",

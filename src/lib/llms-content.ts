@@ -28,10 +28,18 @@ export function buildLlmsTxt(extended: boolean): string {
   if (extended) {
     lines.push("## About", "");
     lines.push(...profile.story.lines, "");
-    lines.push(`## ${profile.story.pathHeading}`, "");
-    for (const item of profile.story.path) {
-      lines.push(`- ${item.years}: ${item.text}`);
+    lines.push(`## ${profile.log.heading}`, "");
+    for (const entry of profile.log.entries) {
+      lines.push(`- ${entry.mark} ${entry.title} (${entry.meta}): ${entry.text}`);
     }
+    lines.push(
+      "",
+      profile.proof.school,
+      profile.proof.cohort,
+      `Cities: ${profile.proof.cities}.`,
+      `Payments shipped with: ${profile.stack.items.join(", ")}.`,
+      "",
+    );
     lines.push(
       "",
       `${profile.fullName} is a founder in ${profile.location}. Job title: ${profile.role}. MBA, ${profile.alumniOf}.`,
