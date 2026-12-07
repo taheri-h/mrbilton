@@ -2,30 +2,34 @@
  * Founder page copy. Edit this file to change the homepage text.
  * Do not put copy in components.
  *
- * Anything that starts with "TODO:" is a placeholder. Bilton has not
- * confirmed a public story, startup status, or any revenue, user, or
- * customer number. Leave those lines until he replaces them.
+ * Photo: add public/bilton.jpg, then set photo.src to "/bilton.jpg".
+ * An empty src keeps the initials slot.
  *
- * Photo: drop a file in /public (for example public/bilton.jpg) and set
- * photo.src to "/bilton.jpg". An empty string keeps the empty photo slot.
+ * Do not add revenue, user, or customer numbers until Bilton publishes them.
+ * Leave metric as "" and the card hides that line.
  */
 
 export const profile = {
   shortName: "Bilton",
   fullName: "Bilton Taheri",
+  legalName: "Bilton H. Taheri",
   siteName: "Bilton Taheri",
   brand: "MrBilton",
   role: "Founder",
   hook: "From interaction to transaction, I build AI-native and agentic products.",
-  location: "Germany",
-  locationLine: "Based in Germany.",
+  city: "Frankfurt",
+  country: "Germany",
+  countryCode: "DE",
+  location: "Frankfurt, Germany",
+  locationLine: "Based in Frankfurt, Germany.",
+  alumniOf: "FOM University of Applied Sciences",
   email: "hello@mrbilton.com",
   photo: {
     src: "",
     alt: "Bilton Taheri",
-    emptyLabel: "Photo",
+    initials: "BT",
   },
-  navNote: "Germany",
+  navNote: "Frankfurt",
   socials: [
     { label: "X", href: "https://x.com/Biltonht" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/biltont/" },
@@ -34,17 +38,54 @@ export const profile = {
   ],
   startups: {
     heading: "Startups",
-    note: "Status badges and numbers are placeholders until they are confirmed.",
+    note: "Current companies come first. Earlier ones are marked.",
   },
   story: {
     heading: "My story",
-    note: "These lines are placeholders. Replace each one with the real story.",
     lines: [
-      "TODO: Bilton's story",
-      "TODO: Bilton's story",
-      "TODO: Bilton's story",
-      "TODO: Bilton's story",
-      "TODO: Bilton's story",
+      "I build products that handle real money and real customers.",
+      "I'm a founder and product builder, with 10+ years across fintech, payments, SaaS, and PropTech.",
+      "Today I'm building Realto, an AI-native platform for real estate agencies. We bring AI agents and agentic workflows into everyday work: lead management, customer communication, and sales.",
+      "Before Realto I founded and built Fynteq, Prokura, Rackz, PROSEZ, WAY, and TraderWize, across payment infrastructure, payment automation, open banking, SEPA, financial software, and digital assets.",
+      "I like turning complex problems into products people actually use, from the first idea and the product strategy through building, launching, and scaling. An engineering background and an MBA help me hold technology, product thinking, and business execution together.",
+    ],
+    pathHeading: "Path",
+    path: [
+      { years: "2011-2012", text: "Software intern at ITA." },
+      {
+        years: "2015-2018",
+        text: "Software developer at PROSEZ in Frankfurt. ERP, CRM, ecommerce, and payment integrations.",
+      },
+      {
+        years: "2018-2020",
+        text: "Co-founder and CEO of PROSEZ, a digital services company delivering SaaS, CRM, ERP, and payment solutions for SMEs.",
+      },
+      {
+        years: "2020-2024",
+        text: "Product systems designer at Medizinische Medien Informations GmbH in Frankfurt. Healthcare and E-Rezept workflows.",
+      },
+      {
+        years: "2021-2023",
+        text: "MBA, FOM University of Applied Sciences.",
+      },
+      {
+        years: "2023-2024",
+        text: "Product lead at TraderWize in Dubai. Crypto trading analytics.",
+      },
+      {
+        years: "2024-2025",
+        text: "Co-founder of Fynteq in Frankfurt. Payment and financial infrastructure across Stripe, Stripe Connect, PayPal, Adyen, Mollie, SEPA, and DATEV.",
+      },
+      {
+        years: "2025",
+        text: "Co-founder and product lead of WAY in San Francisco.",
+      },
+      { years: "2025", text: "Founder of Rackz." },
+      {
+        years: "2026",
+        text: "Founders Foundation Startup School, Batch #20, and a Founders Lab member.",
+      },
+      { years: "2026", text: "Co-founder of Realto." },
     ],
   },
   building: {
@@ -78,7 +119,7 @@ export const profile = {
   },
   personal: {
     heading: "Personal",
-    lines: ["Based in Germany.", "TODO: anything else to add here"],
+    lines: ["Based in Frankfurt, Germany."],
   },
 } as const;
 
@@ -87,11 +128,9 @@ export type Startup = {
   href: string | null;
   summary: string;
   detail?: string;
-  /** Badge. A TODO value means the real status is not confirmed. */
   status: string;
-  /** Revenue, users, or customers. A TODO value means no public number yet. Empty hides the line. */
-  metric: string;
-  /** Shown when href is null. */
+  /** Revenue, users, or customers. Empty hides the line. */
+  metric?: string;
   missingLink?: string;
   earlier?: boolean;
 };
@@ -100,35 +139,64 @@ export const startups: Startup[] = [
   {
     name: "Realto",
     href: "https://realto.pro",
-    summary:
-      "AI backoffice for rental brokers and property managers in Germany. It handles tenant pre-qualification and inquiry handling.",
-    detail: "Co-founded with Daniel Pietschmann.",
-    status: "TODO: status",
-    metric: "TODO: public number",
+    summary: "Make every real estate agency AI-native.",
+    detail:
+      "AI backoffice for rental brokers and property managers in Germany. It handles tenant pre-qualification and inquiry handling. Co-founded with Daniel Pietschmann.",
+    status: "Building, since May 2026",
+    metric: "",
   },
   {
     name: "Rackz",
     href: "https://getrackz.com",
-    summary: "Stripe payment monitoring and failed-payment recovery for SaaS.",
-    status: "TODO: status",
-    metric: "TODO: public number",
+    summary:
+      "Stripe payment health and revenue recovery for SaaS and ecommerce. It monitors failed payments, broken checkouts, and renewal risks.",
+    status: "Since 2025",
+    metric: "",
   },
   {
     name: "Prokura",
     href: "https://prokura.network",
     summary:
       "Issues, verifies and audits delegated payment authority for AI agents. Germany first, then the EU.",
-    status: "TODO: status",
-    metric: "TODO: public number",
+    status: "Building",
+    metric: "",
   },
   {
-    name: "Way",
+    name: "WAY",
     href: null,
-    summary: "TODO: what Way did.",
-    detail: "An earlier project.",
+    summary:
+      "A financial product that turned financial data into personalized guidance.",
+    detail: "2025, San Francisco.",
     status: "Earlier",
     metric: "",
-    missingLink: "No public link yet.",
+    earlier: true,
+  },
+  {
+    name: "Fynteq",
+    href: "https://fynteq.com",
+    summary:
+      "Payment and financial infrastructure for startups in Europe and the US.",
+    detail: "2024-2025.",
+    status: "Earlier",
+    metric: "",
+    earlier: true,
+  },
+  {
+    name: "TraderWize",
+    href: null,
+    summary: "Crypto trading analytics.",
+    detail: "2023-2024.",
+    status: "Earlier",
+    metric: "",
+    earlier: true,
+  },
+  {
+    name: "PROSEZ",
+    href: null,
+    summary: "SaaS, CRM, ERP, and payment solutions for SMEs.",
+    detail: "2018-2020.",
+    status: "Earlier",
+    metric: "",
     earlier: true,
   },
 ];

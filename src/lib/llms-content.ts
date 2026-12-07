@@ -4,14 +4,9 @@ import { absoluteUrl, faqs, siteName } from "@/lib/seo";
 
 function startupLine(startup: (typeof startups)[number]): string {
   const link = startup.href ? ` (${startup.href})` : "";
-  if (startup.summary.trim().toLowerCase().startsWith("todo")) {
-    return `- ${startup.name}${link}: Earlier project. A public description is not ready yet.`;
-  }
-  const detail =
-    startup.detail && !startup.detail.trim().toLowerCase().startsWith("todo")
-      ? ` ${startup.detail}`
-      : "";
-  return `- ${startup.name}${link}: ${startup.summary}${detail}`;
+  const detail = startup.detail ? ` ${startup.detail}` : "";
+  const status = startup.status ? ` Status: ${startup.status}.` : "";
+  return `- ${startup.name}${link}: ${startup.summary}${detail}${status}`;
 }
 
 export function buildLlmsTxt(extended: boolean): string {
@@ -20,7 +15,7 @@ export function buildLlmsTxt(extended: boolean): string {
     "",
     `> ${profile.hook}`,
     "",
-    `${profile.fullName} (${profile.shortName}) is a founder based in ${profile.location}. He builds AI-native and agentic products. This site is his personal page, plus a free library of AI prompts, scripts, and workflows.`,
+    `${profile.fullName} (${profile.legalName}) is a founder based in ${profile.location}. He builds AI-native and agentic products. This site is his personal page, plus a free library of AI prompts, scripts, and workflows.`,
     "",
     `Contact: ${profile.email}`,
     "",
@@ -28,14 +23,18 @@ export function buildLlmsTxt(extended: boolean): string {
     "",
     ...startups.map(startupLine),
     "",
-    "Status labels and any revenue, user, or customer numbers are not published yet.",
-    "",
   ];
 
   if (extended) {
     lines.push("## About", "");
+    lines.push(...profile.story.lines, "");
+    lines.push(`## ${profile.story.pathHeading}`, "");
+    for (const item of profile.story.path) {
+      lines.push(`- ${item.years}: ${item.text}`);
+    }
     lines.push(
-      `${profile.fullName} is a founder in ${profile.location}. He builds AI-native and agentic products, including Realto (co-founded with Daniel Pietschmann), Rackz, and Prokura. Way is an earlier project and does not have a public description yet. A longer personal story is not published yet.`,
+      "",
+      `${profile.fullName} is a founder in ${profile.location}. Job title: ${profile.role}. MBA, ${profile.alumniOf}.`,
       "",
     );
     lines.push("## Where to find him", "");

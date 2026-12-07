@@ -1,4 +1,4 @@
-import { profile, startups } from "@/lib/profile";
+import { profile } from "@/lib/profile";
 
 /** Public site URL. Set NEXT_PUBLIC_SITE_URL in production. */
 export function getSiteUrl(): string {
@@ -29,13 +29,10 @@ export const keywords = [
   "Claude prompts",
   "AI scripts",
   "MrBilton",
-  "founder in Germany",
+  "founder in Frankfurt",
+  "fintech",
+  "PropTech",
 ];
-
-const startupNames = startups
-  .filter((startup) => !startup.summary.toLowerCase().startsWith("todo"))
-  .map((startup) => startup.name)
-  .join(", ");
 
 export const faqHeading = "Questions";
 
@@ -45,7 +42,7 @@ export const faqIntro =
 export const faqs = [
   {
     question: "Who is Bilton Taheri?",
-    answer: `${profile.fullName} is a founder based in ${profile.location}. He builds AI-native and agentic products. The startups listed here are ${startupNames}. Way is an earlier project.`,
+    answer: `${profile.fullName} is a founder based in ${profile.location}. He builds AI-native and agentic products that handle real money and real customers. He is building Realto and Prokura. He founded Rackz in 2025. WAY, Fynteq, TraderWize, and PROSEZ are earlier.`,
   },
   {
     question: "What is this website?",

@@ -25,23 +25,25 @@ export const metadata: Metadata = createMetadata({
 });
 
 function PhotoSlot() {
-  if (!profile.photo.src) {
+  if (profile.photo.src) {
     return (
-      <div className="photo-slot">
-        <span>{profile.photo.emptyLabel}</span>
-      </div>
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        className="photo-img"
+        src={profile.photo.src}
+        alt={profile.photo.alt}
+        width={148}
+        height={184}
+      />
     );
   }
 
   return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      className="photo-img"
-      src={profile.photo.src}
-      alt={profile.photo.alt}
-      width={148}
-      height={184}
-    />
+    <div className="photo-slot" role="img" aria-label={profile.photo.alt}>
+      <span className="photo-initials" aria-hidden="true">
+        {profile.photo.initials}
+      </span>
+    </div>
   );
 }
 
@@ -52,7 +54,7 @@ function StartupCard({ startup }: { startup: Startup }) {
       <div className="startup-top">
         <h3 className="startup-name">{startup.name}</h3>
         <span
-          className={`badge${isPlaceholder(startup.status) ? " placeholder" : ""}`}
+          className={`status-badge${isPlaceholder(startup.status) ? " placeholder" : ""}`}
         >
           {startup.status}
         </span>
@@ -70,9 +72,11 @@ function StartupCard({ startup }: { startup: Startup }) {
           {startup.metric}
         </p>
       ) : null}
-      <p className="startup-link">
-        {startup.href ? linkHost(startup.href) : startup.missingLink}
-      </p>
+      {startup.href ? (
+        <p className="startup-link">{linkHost(startup.href)}</p>
+      ) : startup.missingLink ? (
+        <p className="startup-link">{startup.missingLink}</p>
+      ) : null}
     </>
   );
 
@@ -125,7 +129,9 @@ export default function HomePage() {
           <h2 id="startups-heading" className="section-label">
             {profile.startups.heading}
           </h2>
-          <p className="section-note">{profile.startups.note}</p>
+          {profile.startups.note ? (
+            <p className="section-note">{profile.startups.note}</p>
+          ) : null}
           <div className="startup-grid">
             {startups.map((startup) => (
               <StartupCard key={startup.name} startup={startup} />
@@ -141,17 +147,22 @@ export default function HomePage() {
           <h2 id="story-heading" className="section-label">
             {profile.story.heading}
           </h2>
-          <p className="section-note">{profile.story.note}</p>
           <ul className="story-list">
-            {profile.story.lines.map((line, index) => (
-              <li
-                key={`${line}-${index}`}
-                className={isPlaceholder(line) ? "placeholder-copy" : undefined}
-              >
-                {line}
-              </li>
+            {profile.story.lines.map((line) => (
+              <li key={line}>{line}</li>
             ))}
           </ul>
+          <div className="path">
+            <h3 className="path-label">{profile.story.pathHeading}</h3>
+            <ol className="path-list">
+              {profile.story.path.map((item) => (
+                <li key={`${item.years}-${item.text}`}>
+                  <span className="path-years">{item.years}</span>
+                  <span>{item.text}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
         </section>
 
         <section

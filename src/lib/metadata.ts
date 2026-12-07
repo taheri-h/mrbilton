@@ -48,8 +48,8 @@ export function createMetadata({
       },
     },
     other: {
-      "geo.region": "DE",
-      "geo.placename": profile.location,
+      "geo.region": profile.countryCode,
+      "geo.placename": profile.city,
       "content-language": "en",
     },
   };

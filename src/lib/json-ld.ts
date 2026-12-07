@@ -43,7 +43,7 @@ export function homePageJsonLd() {
       "@type": "Person",
       "@id": `${url}/#person`,
       name: profile.fullName,
-      alternateName: [profile.shortName, profile.brand],
+      alternateName: [profile.shortName, profile.legalName, profile.brand],
       url,
       email: profile.email,
       jobTitle: profile.role,
@@ -51,17 +51,30 @@ export function homePageJsonLd() {
       sameAs: profile.socials.map((social) => social.href),
       address: {
         "@type": "PostalAddress",
-        addressCountry: "DE",
+        addressLocality: profile.city,
+        addressCountry: profile.countryCode,
       },
       homeLocation: {
-        "@type": "Country",
+        "@type": "Place",
         name: profile.location,
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: profile.city,
+          addressCountry: profile.countryCode,
+        },
+      },
+      alumniOf: {
+        "@type": "EducationalOrganization",
+        name: profile.alumniOf,
       },
       knowsAbout: [
         "AI-native products",
         "Agentic products",
         "Artificial intelligence",
         "AI agents",
+        "Fintech",
+        "Payments",
+        "PropTech",
       ],
     },
     {
