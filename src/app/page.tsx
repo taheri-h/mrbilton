@@ -5,6 +5,7 @@ import { FaqSection } from "@/components/FaqSection";
 import { GitHubActivity } from "@/components/GitHubActivity";
 import { JsonLd } from "@/components/JsonLd";
 import { ResourcesSection } from "@/components/ResourcesSection";
+import { RevealOnScroll } from "@/components/RevealOnScroll";
 import { Footer, TopBar } from "@/components/SiteChrome";
 import { homePageJsonLd } from "@/lib/json-ld";
 import { createMetadata } from "@/lib/metadata";
@@ -81,8 +82,34 @@ function StartupCard({ startup }: { startup: Startup }) {
   );
 }
 
+function MarqueeSet({ copy }: { copy: string }) {
+  return (
+    <div className="marquee-set">
+      {profile.domains.map((domain) => (
+        <span key={`${copy}-${domain}`} className="marquee-item">
+          {domain}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+function DomainMarquee() {
+  return (
+    <div className="marquee">
+      <p className="visually-hidden">{profile.domains.join(", ")}</p>
+      <div className="marquee-track" aria-hidden="true">
+        <MarqueeSet copy="a" />
+        <MarqueeSet copy="b" />
+      </div>
+    </div>
+  );
+}
+
 export default function HomePage() {
   const x = profile.building.x;
+  const linkedIn = profile.socials.find((social) => social.label === "LinkedIn");
+  const xSocial = profile.socials.find((social) => social.label === "X");
 
   return (
     <>
@@ -90,8 +117,9 @@ export default function HomePage() {
       <div className="glow" aria-hidden="true" />
       <TopBar note={profile.navNote} />
 
+      <RevealOnScroll>
       <main id="main-content">
-        <section className="wrap hook-block" aria-labelledby="hero-heading">
+        <section className="wrap hook-block rv" aria-labelledby="hero-heading">
           <PhotoSlot />
           <div>
             <p className="name-kicker">{profile.fullName}</p>
@@ -111,8 +139,27 @@ export default function HomePage() {
           </div>
         </section>
 
+        <DomainMarquee />
+
+        <section className="proof rv" aria-labelledby="record-heading">
+          <h2 id="record-heading" className="visually-hidden">
+            {profile.proof.heading}
+          </h2>
+          <div className="wrap proof-grid">
+            {profile.proof.stats.map((stat) => (
+              <div className="pcell" key={stat.label}>
+                <div className="pnum">{stat.value}</div>
+                <div className="plabel">{stat.label}</div>
+              </div>
+            ))}
+          </div>
+          <p className="wrap record-note">
+            {profile.proof.cities}. {profile.proof.school} {profile.proof.cohort}
+          </p>
+        </section>
+
         <section
-          className="wrap founder-section"
+          className="wrap founder-section rv"
           id="startups"
           aria-labelledby="startups-heading"
         >
@@ -130,7 +177,25 @@ export default function HomePage() {
         </section>
 
         <section
-          className="wrap founder-section"
+          className="wrap founder-section rv"
+          id="principles"
+          aria-labelledby="principles-heading"
+        >
+          <h2 id="principles-heading" className="section-label">
+            {profile.principles.heading}
+          </h2>
+          <div className="principle-grid">
+            {profile.principles.items.map((item) => (
+              <article className="principle" key={item.title}>
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section
+          className="wrap founder-section rv"
           id="story"
           aria-labelledby="story-heading"
         >
@@ -142,21 +207,54 @@ export default function HomePage() {
               <li key={line}>{line}</li>
             ))}
           </ul>
-          <div className="path">
-            <h3 className="path-label">{profile.story.pathHeading}</h3>
-            <ol className="path-list">
-              {profile.story.path.map((item) => (
-                <li key={`${item.years}-${item.text}`}>
-                  <span className="path-years">{item.years}</span>
-                  <span>{item.text}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
         </section>
 
         <section
-          className="wrap founder-section"
+          className="wrap founder-section rv"
+          id="log"
+          aria-labelledby="log-heading"
+        >
+          <h2 id="log-heading" className="section-label">
+            {profile.log.heading}
+          </h2>
+          <p className="section-note">{profile.log.note}</p>
+          <ol className="log-list">
+            {profile.log.entries.map((entry) => (
+              <li className="log-item" key={`${entry.mark}-${entry.title}`}>
+                <span
+                  className={`log-mark${entry.mark.startsWith("v") ? " is-version" : ""}`}
+                >
+                  {entry.mark}
+                </span>
+                <div>
+                  <div className="log-head">
+                    <h3>{entry.title}</h3>
+                    <span>{entry.meta}</span>
+                  </div>
+                  <p>{entry.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section
+          className="wrap founder-section rv"
+          id="stack"
+          aria-labelledby="stack-heading"
+        >
+          <h2 id="stack-heading" className="section-label">
+            {profile.stack.heading}
+          </h2>
+          <ul className="stack-row">
+            {profile.stack.items.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </section>
+
+        <section
+          className="wrap founder-section rv"
           id="building"
           aria-labelledby="building-heading"
         >
@@ -184,7 +282,7 @@ export default function HomePage() {
         </section>
 
         <section
-          className="wrap founder-section"
+          className="wrap founder-section rv"
           id={profile.library.id}
           aria-labelledby="library-heading"
         >
@@ -205,7 +303,7 @@ export default function HomePage() {
         </section>
 
         <section
-          className="wrap founder-section"
+          className="wrap founder-section rv"
           id="personal"
           aria-labelledby="personal-heading"
         >
@@ -224,8 +322,39 @@ export default function HomePage() {
           </ul>
         </section>
 
+        <section
+          className="wrap founder-section rv"
+          id="follow"
+          aria-labelledby="follow-heading"
+        >
+          <h2 id="follow-heading" className="section-label">
+            {profile.follow.heading}
+          </h2>
+          <p className="section-note">{profile.follow.body}</p>
+          <ul className="social-row follow-row">
+            {linkedIn ? (
+              <li>
+                <a href={linkedIn.href} target="_blank" rel="me noreferrer">
+                  {linkedIn.label}
+                </a>
+              </li>
+            ) : null}
+            {xSocial ? (
+              <li>
+                <a href={xSocial.href} target="_blank" rel="me noreferrer">
+                  {xSocial.label}
+                </a>
+              </li>
+            ) : null}
+          </ul>
+          <p className="follow-mail">
+            <a href={`mailto:${profile.email}`}>{profile.email}</a>
+          </p>
+        </section>
+
         <FaqSection />
       </main>
+      </RevealOnScroll>
 
       <Footer />
     </>
