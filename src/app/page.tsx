@@ -25,25 +25,15 @@ export const metadata: Metadata = createMetadata({
 });
 
 function PhotoSlot() {
-  if (profile.photo.src) {
-    return (
-      // eslint-disable-next-line @next/next/no-img-element
-      <img
-        className="photo-img"
-        src={profile.photo.src}
-        alt={profile.photo.alt}
-        width={148}
-        height={184}
-      />
-    );
-  }
-
   return (
-    <div className="photo-slot" role="img" aria-label={profile.photo.alt}>
-      <span className="photo-initials" aria-hidden="true">
-        {profile.photo.initials}
-      </span>
-    </div>
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      className="photo-img"
+      src={profile.photo.src}
+      alt={profile.photo.alt}
+      width={profile.photo.width}
+      height={profile.photo.height}
+    />
   );
 }
 

@@ -1066,42 +1066,23 @@ button:focus-visible {
   position: relative;
   z-index: 10;
   display: grid;
-  grid-template-columns: 148px 1fr;
+  grid-template-columns: 168px 1fr;
   gap: 40px;
   align-items: start;
   padding-top: 28px;
   padding-bottom: 72px;
 }
 
-.photo-slot,
 .photo-img {
-  width: 148px;
-  height: 184px;
-  border-radius: 18px;
-}
-
-.photo-img {
-  object-fit: cover;
+  width: 168px;
+  height: auto;
+  aspect-ratio: 800 / 785;
+  object-fit: contain;
+  object-position: center;
   display: block;
+  border-radius: 18px;
   border: 1px solid var(--border);
-}
-
-.photo-slot {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background:
-    radial-gradient(circle at 30% 20%, rgba(200, 255, 0, 0.22), transparent 55%),
-    linear-gradient(165deg, #1a1c12, #101010 70%);
-}
-
-.photo-initials {
-  font-family: "Bebas Neue", sans-serif;
-  font-size: 72px;
-  line-height: 0.85;
-  letter-spacing: 2px;
-  color: var(--fg);
+  background: #f2f2f2;
 }
 
 .name-kicker {
@@ -1481,14 +1462,8 @@ button:focus-visible {
     padding-bottom: 56px;
   }
 
-  .photo-slot,
   .photo-img {
-    width: 112px;
-    height: 140px;
-  }
-
-  .photo-initials {
-    font-size: 52px;
+    width: 140px;
   }
 
   .path-list li {

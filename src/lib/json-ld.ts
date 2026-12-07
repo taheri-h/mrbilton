@@ -48,6 +48,7 @@ export function homePageJsonLd() {
       email: profile.email,
       jobTitle: profile.role,
       description: profile.hook,
+      image: absoluteUrl(profile.photo.src),
       sameAs: profile.socials.map((social) => social.href),
       address: {
         "@type": "PostalAddress",

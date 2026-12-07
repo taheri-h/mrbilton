@@ -2,8 +2,7 @@
  * Founder page copy. Edit this file to change the homepage text.
  * Do not put copy in components.
  *
- * Photo: add public/bilton.jpg, then set photo.src to "/bilton.jpg".
- * An empty src keeps the initials slot.
+ * Photo: public/bilton.jpg. Alt text stays "Bilton Taheri".
  *
  * Do not add revenue, user, or customer numbers until Bilton publishes them.
  * Leave metric as "" and the card hides that line.
@@ -25,9 +24,10 @@ export const profile = {
   alumniOf: "FOM University of Applied Sciences",
   email: "hello@mrbilton.com",
   photo: {
-    src: "",
+    src: "/bilton.jpg",
     alt: "Bilton Taheri",
-    initials: "BT",
+    width: 800,
+    height: 785,
   },
   navNote: "Frankfurt",
   socials: [
