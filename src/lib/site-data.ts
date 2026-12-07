@@ -20,7 +20,7 @@ export const libraryItems: LibraryItem[] = [
     title: "5 secret codes for Claude",
     type: "prompt",
     description:
-      "Five slash commands that change how Claude responds — humanized, deep, or expert mode.",
+      "Five slash commands that change how Claude responds: humanized, deep, or expert mode.",
     fromVideo: "Claude secret codes",
     body: `# 5 secret codes for Claude
 
@@ -39,7 +39,7 @@ How to use: paste any code on its own line before your question in Claude.`,
     type: "guide",
     contentFormat: "blog",
     description:
-      "Emil design skill, Impeccable, and Animate — install once, stop shipping generic AI-looking interfaces.",
+      "Emil design skill, Impeccable, and Animate. Install once, stop shipping generic AI-looking interfaces.",
     fromVideo: "Claude Code UI skills",
     body: `If you've ever built something with Claude Code and felt a little embarrassed by how it looked — you're not alone. The output works, but it doesn't *feel* designed. Everything looks the same: generic fonts, flat buttons, zero personality.
 
@@ -151,7 +151,7 @@ Output 30 posts: hook + body + CTA. Formats: story, list, myth-bust.`,
   },
   {
     id: "whatsapp-agent",
-    title: "WhatsApp AI agent — full setup, no code",
+    title: "WhatsApp AI agent: full setup, no code",
     type: "workflow",
     description: "Connect WhatsApp Business API to an AI reply flow.",
     fromVideo: "WhatsApp agent",
@@ -213,24 +213,24 @@ export const resources: Resource[] = [
     slug: "claude-secret-codes",
     name: "5 SECRET CODES FOR CLAUDE",
     description:
-      "Ghost, UDA, OODA, L99, Godmode — five slash commands that unlock different Claude modes.",
+      "Ghost, UDA, OODA, L99, Godmode: five slash commands that unlock different Claude modes.",
     price: "FREE",
     free: true,
     libraryItemId: "claude-secret-codes",
-    emailSubject: "Your 5 secret Claude codes — MrBilton",
+    emailSubject: "Your 5 secret Claude codes | MrBilton",
     deliveryUrl: "https://mrbilton.com/resources/claude-secret-codes",
     deliveryBlurb:
-      "Five copy-paste codes: /ghost, /UDA, OODA, L99, /godmode — plus when to use each.",
+      "Five copy-paste codes: /ghost, /UDA, OODA, L99, /godmode, plus when to use each.",
   },
   {
     slug: "claude-code-ui-skills",
     name: "3 CLAUDE CODE UI SKILLS",
     description:
-      "Emil design skill, Impeccable & Animate — fix generic AI UI in 5 minutes. Free install guide.",
+      "Emil design skill, Impeccable and Animate. Fix generic AI UI in 5 minutes. Free install guide.",
     price: "FREE",
     free: true,
     libraryItemId: "claude-code-ui-skills",
-    emailSubject: "3 Claude Code skills that fix your UI — MrBilton",
+    emailSubject: "3 Claude Code skills that fix your UI | MrBilton",
     deliveryUrl: "https://mrbilton.com/resources/claude-code-ui-skills",
     deliveryBlurb:
       "Step-by-step install for Emil, Impeccable, and Animate skills plus the ship workflow.",
@@ -253,10 +253,10 @@ export const resources: Resource[] = [
     description: "The prompt systems I run daily. Copy, paste, done.",
     price: "€9–17",
     free: false,
-    emailSubject: "MrBilton — Prompt packs preview + checkout",
+    emailSubject: "MrBilton | Prompt packs preview and checkout",
     deliveryUrl: "https://mrbilton.com/shop/prompt-packs",
     deliveryBlurb:
-      "Starter pack with 12 production prompts. Full library unlocks after purchase — link inside.",
+      "Starter pack with 12 production prompts. Full library unlocks after purchase. Link inside.",
   },
   {
     slug: "notion-ai-blueprints",
@@ -265,7 +265,7 @@ export const resources: Resource[] = [
       "Pre-built workspaces for AI workflows, agents and SaaS ops.",
     price: "€9–49",
     free: false,
-    emailSubject: "Notion AI blueprints — access link",
+    emailSubject: "Notion AI blueprints | access link",
     deliveryUrl: "https://mrbilton.com/shop/notion-blueprints",
     deliveryBlurb: "Duplicate-ready Notion templates for agents, ops, and content pipelines.",
   },
@@ -275,7 +275,7 @@ export const resources: Resource[] = [
     description: "Next.js + Stripe starters. Skip setup, ship the product.",
     price: "€29–199",
     free: false,
-    emailSubject: "SaaS boilerplate — repo access",
+    emailSubject: "SaaS boilerplate | repo access",
     deliveryUrl: "https://mrbilton.com/shop/boilerplates",
     deliveryBlurb:
       "Production Next.js starters with auth, Stripe, and email capture wired up.",
@@ -289,10 +289,3 @@ export function getResource(slug: string): Resource | undefined {
 export function getLibraryItem(id: string): LibraryItem | undefined {
   return libraryItems.find((i) => i.id === id);
 }
-
-export const socialLinks = {
-  tiktok: "https://tiktok.com",
-  youtube: "https://youtube.com",
-  x: "https://x.com",
-  linkedin: "https://linkedin.com",
-};

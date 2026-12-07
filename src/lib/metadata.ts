@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { profile } from "@/lib/profile";
 import { absoluteUrl, getSiteUrl } from "@/lib/seo";
 
 export function createMetadata({
@@ -25,7 +26,7 @@ export function createMetadata({
       type: "website",
       locale: "en_US",
       url,
-      siteName: "MrBilton",
+      siteName: profile.siteName,
       title,
       description,
     },
@@ -33,7 +34,7 @@ export function createMetadata({
       card: "summary_large_image",
       title,
       description,
-      creator: "@mrbilton",
+      creator: "@Biltonht",
     },
     robots: {
       index: true,
@@ -47,8 +48,8 @@ export function createMetadata({
       },
     },
     other: {
-      "geo.region": "DE-HE",
-      "geo.placename": "Frankfurt",
+      "geo.region": profile.countryCode,
+      "geo.placename": profile.city,
       "content-language": "en",
     },
   };
@@ -59,9 +60,9 @@ export function rootMetadata(): Metadata {
 
   return {
     metadataBase: new URL(siteUrl),
-    applicationName: "MrBilton",
-    creator: "Bilton",
-    authors: [{ name: "Bilton", url: siteUrl }],
+    applicationName: profile.siteName,
+    creator: profile.fullName,
+    authors: [{ name: profile.fullName, url: siteUrl }],
     category: "technology",
     formatDetection: {
       email: false,

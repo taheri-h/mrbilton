@@ -1,27 +1,47 @@
+import { profile, startups } from "@/lib/profile";
 import { resources } from "@/lib/site-data";
-import {
-  absoluteUrl,
-  defaultDescription,
-  faqs,
-  siteName,
-} from "@/lib/seo";
+import { absoluteUrl, faqs, siteName } from "@/lib/seo";
+
+function startupLine(startup: (typeof startups)[number]): string {
+  const link = startup.href ? ` (${startup.href})` : "";
+  const detail = startup.detail ? ` ${startup.detail}` : "";
+  const status = startup.status ? ` Status: ${startup.status}.` : "";
+  return `- ${startup.name}${link}: ${startup.summary}${detail}${status}`;
+}
 
 export function buildLlmsTxt(extended: boolean): string {
   const lines: string[] = [
     `# ${siteName}`,
     "",
-    `> ${defaultDescription}`,
+    `> ${profile.hook}`,
     "",
-    "MrBilton publishes production-tested AI automation: n8n workflows, Claude/ChatGPT prompts, AI agents, and SaaS tooling. Based in Frankfurt, Germany. Contact: hello@mrbilton.com",
+    `${profile.fullName} (${profile.legalName}) is a founder based in ${profile.location}. He builds AI-native and agentic products. This site is his personal page, plus a free library of AI prompts, scripts, and workflows.`,
+    "",
+    `Contact: ${profile.email}`,
+    "",
+    "## Startups",
+    "",
+    ...startups.map(startupLine),
     "",
   ];
 
   if (extended) {
     lines.push("## About", "");
+    lines.push(...profile.story.lines, "");
+    lines.push(`## ${profile.story.pathHeading}`, "");
+    for (const item of profile.story.path) {
+      lines.push(`- ${item.years}: ${item.text}`);
+    }
     lines.push(
-      "Bilton (MrBilton) is a solo AI founder building Rackz, Fynteq, and ImmoAgent. The library mirrors every script and prompt from his videos — free via email signup, updated after each upload.",
+      "",
+      `${profile.fullName} is a founder in ${profile.location}. Job title: ${profile.role}. MBA, ${profile.alumniOf}.`,
       "",
     );
+    lines.push("## Where to find him", "");
+    for (const social of profile.socials) {
+      lines.push(`- [${social.label}](${social.href})`);
+    }
+    lines.push("");
     lines.push("## FAQ", "");
     for (const item of faqs) {
       lines.push(`### ${item.question}`, "", item.answer, "");
@@ -30,23 +50,27 @@ export function buildLlmsTxt(extended: boolean): string {
     lines.push(
       "- n8n email and inbox automation",
       "- Claude prompts for content and hooks",
-      "- WhatsApp AI agents (no-code setup)",
+      "- WhatsApp AI agents",
       "- AI business idea finder script",
       "- Stripe payment recovery automation",
       "- PDF to AI agent pipelines",
       "- Notion workspaces for AI ops",
-      "- Next.js + Stripe SaaS boilerplates",
+      "- Next.js and Stripe SaaS boilerplates",
       "",
     );
   }
 
   lines.push("## Primary pages", "");
-  lines.push(`- [Home — free script library](${absoluteUrl("/")})`, "");
+  lines.push(
+    `- [Home](${absoluteUrl("/")}): personal founder page`,
+    `- [Script library](${absoluteUrl("/library")}): email-gated prompts, scripts, and workflows`,
+    "",
+  );
 
   lines.push("## Resources", "");
-  for (const r of resources) {
+  for (const resource of resources) {
     lines.push(
-      `- [${r.name}](${absoluteUrl(`/resources/${r.slug}`)}): ${r.description} (${r.price})`,
+      `- [${resource.name}](${absoluteUrl(`/resources/${resource.slug}`)}): ${resource.description} (${resource.price})`,
     );
   }
   lines.push("");
