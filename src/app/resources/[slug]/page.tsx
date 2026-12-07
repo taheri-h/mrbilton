@@ -7,7 +7,8 @@ import { LibraryGate } from "@/components/LibraryGate";
 import { Footer, TopBar } from "@/components/SiteChrome";
 import { resourcePageJsonLd } from "@/lib/json-ld";
 import { createMetadata } from "@/lib/metadata";
-import { keywords } from "@/lib/seo";
+import { profile } from "@/lib/profile";
+import { keywords, siteName } from "@/lib/seo";
 import { getLibraryItem, getResource } from "@/lib/site-data";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -22,8 +23,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const resource = getResource(slug);
   if (!resource) return { title: "Not found" };
 
-  const title = `${resource.name} — Free AI download | MrBilton`;
-  const description = `${resource.description} Get scripts and prompts by email. AI automation by MrBilton, Frankfurt.`;
+  const title = `${resource.name} | ${siteName}`;
+  const description = `${resource.description} Scripts and prompts by email from ${profile.fullName}, ${profile.location}.`;
 
   return createMetadata({
     title,
@@ -49,15 +50,15 @@ export default async function ResourcePage({ params }: Props) {
 
   const successDesc = resource.free ? (
     <>
-      Download link is in your inbox — check in ~30 seconds.
+      Download link is in your inbox. Give it about 30 seconds.
       <br />
       Free resources also add you to the main script library.
     </>
   ) : (
     <>
-      Checkout / access link is in your inbox.
+      Checkout link is in your inbox.
       <br />
-      Questions? Reply to the email or write hello@mrbilton.com.
+      Questions? Reply to the email or write {profile.email}.
     </>
   );
 
@@ -83,7 +84,7 @@ export default async function ResourcePage({ params }: Props) {
               resourceSlug={resource.slug}
               title={resource.name}
               compact
-              intro={`${resource.description} Enter your email free — full guide unlocks on this page and we send you the link for later.`}
+              intro={`${resource.description} Enter your email free. The full guide unlocks on this page, and we send you the link for later.`}
             />
           ) : (
             <>
@@ -93,8 +94,8 @@ export default async function ResourcePage({ params }: Props) {
                 style={{ textAlign: "left", margin: "0 0 32px" }}
               >
                 {resource.description} Enter your email and we&apos;ll send the{" "}
-                <strong>script, prompts, or access link</strong> straight to you
-                — no account, no paywall on email delivery.
+                <strong>script, prompts, or access link</strong> straight to you.
+                No account.
               </p>
 
               <EmailCapture
@@ -107,7 +108,7 @@ export default async function ResourcePage({ params }: Props) {
           )}
 
           <div className="micro">
-            AI automation · copy-paste ready · Frankfurt-built ·{" "}
+            AI automation · copy-paste ready · {profile.location} ·{" "}
             <Link href="/llms.txt">LLM site map</Link>
           </div>
         </article>

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { sendLibraryEmail } from "@/lib/email";
+import { addSignupContact, sendLibraryEmail } from "@/lib/email";
 import { saveSubscriber } from "@/lib/subscribers";
 import { isValidEmail } from "@/lib/validate-email";
 
@@ -21,6 +21,8 @@ export async function POST(request: Request) {
     source: "library",
     createdAt: new Date().toISOString(),
   });
+
+  await addSignupContact(email);
 
   const result = await sendLibraryEmail(email);
   if (!result.ok) {

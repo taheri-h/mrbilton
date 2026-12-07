@@ -12,7 +12,7 @@ import { feedItems, stats } from "@/lib/site-data";
 
 const DEFAULT_SUCCESS_DESC = (
   <>
-    Library link is in your inbox — 30 seconds.
+    Library link is in your inbox. Give it about 30 seconds.
     <br />
     Not there? Check spam, then just reply &quot;hey&quot;.
   </>
@@ -142,7 +142,7 @@ export function EmailCapture({
         <span className="pb-dot" />
         <span className="pb-dot" />
         <span className="pb-dot g" />
-        <span className="pb-title">mrbilton — the_library</span>
+        <span className="pb-title">mrbilton / the_library</span>
       </div>
 
       {!done ? (

@@ -1,12 +1,18 @@
 import Link from "next/link";
 import { resources } from "@/lib/site-data";
 
-export function ResourcesSection() {
+export function ResourcesSection({
+  title,
+  note,
+}: {
+  title: string;
+  note: string;
+}) {
   return (
-    <section className="wrap res rv" id="resources">
+    <section className="res" id="resources">
       <div className="res-head">
-        <div className="res-title">EVERYTHING ELSE</div>
-        <div className="res-note">Email to download</div>
+        <h3 className="res-title">{title}</h3>
+        <div className="res-note">{note}</div>
       </div>
 
       {resources.map((r) => (

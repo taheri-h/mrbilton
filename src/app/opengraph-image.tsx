@@ -1,6 +1,7 @@
 import { ImageResponse } from "next/og";
+import { profile } from "@/lib/profile";
 
-export const alt = "MrBilton — AI prompts, scripts & automation";
+export const alt = `${profile.fullName}, founder building AI-native and agentic products`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -27,28 +28,27 @@ export default function OgImage() {
             marginBottom: 24,
           }}
         >
-          MrBilton
+          {profile.fullName}
         </div>
         <div
           style={{
-            fontSize: 72,
+            fontSize: 52,
             fontWeight: 700,
             color: "#edebe5",
-            lineHeight: 1.05,
-            maxWidth: 900,
+            lineHeight: 1.15,
+            maxWidth: 980,
           }}
         >
-          Every AI prompt. Every script. One email.
+          {profile.hook}
         </div>
         <div
           style={{
             marginTop: 32,
             fontSize: 28,
             color: "rgba(237,235,229,0.55)",
-            maxWidth: 800,
           }}
         >
-          Free n8n workflows, Claude prompts & automation from every video.
+          {`${profile.role} in ${profile.location}`}
         </div>
       </div>
     ),

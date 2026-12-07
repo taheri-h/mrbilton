@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { sendLibraryEmail, sendResourceEmail } from "@/lib/email";
+import { addSignupContact, sendLibraryEmail, sendResourceEmail } from "@/lib/email";
 import { getResource } from "@/lib/site-data";
 import { saveSubscriber } from "@/lib/subscribers";
 import { isValidEmail } from "@/lib/validate-email";
@@ -33,6 +33,8 @@ export async function POST(request: Request) {
     resourceSlug: slug,
     createdAt: new Date().toISOString(),
   });
+
+  await addSignupContact(email);
 
   const result = await sendResourceEmail(
     email,

@@ -1,15 +1,21 @@
 import Link from "next/link";
-import { socialLinks } from "@/lib/site-data";
+import { profile } from "@/lib/profile";
 
-export function TopBar() {
+export function TopBar({ note }: { note?: string }) {
   return (
     <header className="wrap topbar">
       <Link href="/" className="logo">
         Mr<span>.</span>Bilton
       </Link>
-      <p className="badge">
-        <span className="pulse" aria-hidden="true" /> Updated after every video
-      </p>
+      <nav className="top-nav" aria-label="Page">
+        <Link href="/#startups">Startups</Link>
+        <Link href="/library">Library</Link>
+        {note ? (
+          <p className="badge">
+            <span className="pulse" aria-hidden="true" /> {note}
+          </p>
+        ) : null}
+      </nav>
     </header>
   );
 }
@@ -23,26 +29,13 @@ export function Footer() {
         </Link>
         <nav aria-label="Social and site links">
           <ul className="foot-links">
-            <li>
-              <a href={socialLinks.tiktok} target="_blank" rel="noreferrer">
-                TikTok
-              </a>
-            </li>
-            <li>
-              <a href={socialLinks.youtube} target="_blank" rel="noreferrer">
-                YouTube
-              </a>
-            </li>
-            <li>
-              <a href={socialLinks.x} target="_blank" rel="noreferrer">
-                X
-              </a>
-            </li>
-            <li>
-              <a href={socialLinks.linkedin} target="_blank" rel="noreferrer">
-                LinkedIn
-              </a>
-            </li>
+            {profile.socials.map((social) => (
+              <li key={social.href}>
+                <a href={social.href} target="_blank" rel="me noreferrer">
+                  {social.label}
+                </a>
+              </li>
+            ))}
             <li>
               <Link href="/library">Library</Link>
             </li>
@@ -54,7 +47,7 @@ export function Footer() {
             </li>
           </ul>
         </nav>
-        <span className="foot-copy">© 2026 · Frankfurt, DE</span>
+        <span className="foot-copy">© 2026 · {profile.location}</span>
       </div>
     </footer>
   );

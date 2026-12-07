@@ -13,7 +13,7 @@ type Props = {
   resourceSlug?: string;
   title?: string;
   intro?: string;
-  /** Single resource/script page — hide generic library header */
+  /** Single resource or script page. Hides the generic library header. */
   compact?: boolean;
 };
 

@@ -11,10 +11,41 @@ export function isEmailConfigured(): boolean {
   return Boolean(process.env.RESEND_API_KEY);
 }
 
+/**
+ * Add a signup to Resend Contacts when both the API key and an audience id
+ * are set. Resend 4.8 requires an audience id to create a contact.
+ * Failures are logged and never block the file save or the delivery email.
+ */
+export async function addSignupContact(email: string): Promise<void> {
+  const audienceId = process.env.RESEND_AUDIENCE_ID?.trim();
+  if (!resend || !audienceId) return;
+
+  try {
+    const { error } = await resend.contacts.create({
+      audienceId,
+      email,
+      unsubscribed: false,
+    });
+    if (!error) return;
+
+    const message = error.message.toLowerCase();
+    if (
+      message.includes("already") ||
+      message.includes("exist") ||
+      message.includes("duplicate")
+    ) {
+      return;
+    }
+    console.error("[resend:contact]", error.message);
+  } catch (err) {
+    console.error("[resend:contact]", err);
+  }
+}
+
 function libraryHtml(libraryUrl: string) {
   return `
     <div style="font-family: system-ui, sans-serif; max-width: 520px; color: #111;">
-      <p style="font-size: 18px; font-weight: 600;">You're in — here's the library.</p>
+      <p style="font-size: 18px; font-weight: 600;">You're in. Here's the library.</p>
       <p style="color: #444; line-height: 1.6;">
         Every prompt, script, and workflow from my videos lives here. I add new ones after each upload.
       </p>

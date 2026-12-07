@@ -1,11 +1,20 @@
+import { profile, startups } from "@/lib/profile";
 import { resources } from "@/lib/site-data";
 import {
   absoluteUrl,
   defaultDescription,
+  defaultTitle,
   faqs,
   getSiteUrl,
   siteName,
 } from "@/lib/seo";
+
+function startupDescription(summary: string, earlier?: boolean): string {
+  if (summary.trim().toLowerCase().startsWith("todo")) {
+    return earlier ? "Earlier project." : summary;
+  }
+  return summary;
+}
 
 export function homePageJsonLd() {
   const url = getSiteUrl();
@@ -24,7 +33,7 @@ export function homePageJsonLd() {
       "@type": "WebPage",
       "@id": `${url}/#webpage`,
       url,
-      name: defaultDescription,
+      name: defaultTitle,
       isPartOf: { "@id": `${url}/#website` },
       about: { "@id": `${url}/#person` },
       description: defaultDescription,
@@ -33,58 +42,69 @@ export function homePageJsonLd() {
     {
       "@type": "Person",
       "@id": `${url}/#person`,
-      name: "Bilton",
-      alternateName: siteName,
+      name: profile.fullName,
+      alternateName: [profile.shortName, profile.brand],
       url,
-      email: "hello@mrbilton.com",
-      jobTitle: "Founder",
-      worksFor: {
-        "@type": "Organization",
-        name: siteName,
-        url,
-      },
+      email: profile.email,
+      jobTitle: profile.role,
+      description: profile.hook,
+      sameAs: profile.socials.map((social) => social.href),
       address: {
         "@type": "PostalAddress",
-        addressLocality: "Frankfurt",
         addressCountry: "DE",
       },
+      homeLocation: {
+        "@type": "Country",
+        name: profile.location,
+      },
       knowsAbout: [
-        "Artificial Intelligence",
-        "Business automation",
-        "n8n",
-        "SaaS",
+        "AI-native products",
+        "Agentic products",
+        "Artificial intelligence",
         "AI agents",
       ],
     },
     {
+      "@type": "ItemList",
+      "@id": `${url}/#startups`,
+      name: "Startups",
+      itemListElement: startups.map((startup, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: startup.name,
+        ...(startup.href ? { url: startup.href } : {}),
+        description: startupDescription(startup.summary, startup.earlier),
+      })),
+    },
+    {
       "@type": "FAQPage",
       "@id": `${url}/#faq`,
-      mainEntity: faqs.map((f) => ({
+      mainEntity: faqs.map((item) => ({
         "@type": "Question",
-        name: f.question,
+        name: item.question,
         acceptedAnswer: {
           "@type": "Answer",
-          text: f.answer,
+          text: item.answer,
         },
       })),
     },
     {
       "@type": "ItemList",
       "@id": `${url}/#resources`,
-      name: "MrBilton AI resources",
-      itemListElement: resources.map((r, i) => ({
+      name: "Script library resources",
+      itemListElement: resources.map((resource, index) => ({
         "@type": "ListItem",
-        position: i + 1,
-        name: r.name,
-        url: absoluteUrl(`/resources/${r.slug}`),
-        description: r.description,
+        position: index + 1,
+        name: resource.name,
+        url: absoluteUrl(`/resources/${resource.slug}`),
+        description: resource.description,
       })),
     },
   ];
 }
 
 export function resourcePageJsonLd(slug: string) {
-  const resource = resources.find((r) => r.slug === slug);
+  const resource = resources.find((item) => item.slug === slug);
   if (!resource) return [];
 
   const url = absoluteUrl(`/resources/${resource.slug}`);
@@ -114,7 +134,7 @@ export function resourcePageJsonLd(slug: string) {
       "@type": "WebPage",
       "@id": `${url}/#webpage`,
       url,
-      name: `${resource.name} — ${siteName}`,
+      name: `${resource.name} | ${siteName}`,
       description: resource.description,
       inLanguage: "en",
       isPartOf: { "@id": `${getSiteUrl()}/#website` },

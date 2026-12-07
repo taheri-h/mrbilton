@@ -1,4 +1,6 @@
-/** Public site URL — set in production (Vercel: NEXT_PUBLIC_SITE_URL). */
+import { profile, startups } from "@/lib/profile";
+
+/** Public site URL. Set NEXT_PUBLIC_SITE_URL in production. */
 export function getSiteUrl(): string {
   const url =
     process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ??
@@ -6,62 +8,64 @@ export function getSiteUrl(): string {
   return url;
 }
 
-export const siteName = "MrBilton";
+export const siteName = profile.siteName;
 
-export const defaultTitle =
-  "MrBilton — Free AI Prompts, Scripts & Automation Workflows";
+export const defaultTitle = `${profile.fullName} | Founder`;
 
-export const defaultDescription =
-  "Get every prompt, script, and n8n workflow from MrBilton's videos. Free AI automation library for founders — one email, copy-paste ready tools for Claude, agents, and SaaS.";
+export const defaultDescription = `${profile.fullName}, founder in ${profile.location}, builds AI-native and agentic products. Startups, work in public, and a free library of AI scripts and prompts.`;
 
 export const keywords = [
+  "Bilton Taheri",
+  "Bilton",
+  "AI-native products",
+  "agentic products",
+  "AI agents",
+  "Realto",
+  "Rackz",
+  "Prokura",
   "AI automation",
   "AI prompts",
   "n8n workflows",
   "Claude prompts",
-  "AI agents",
-  "no-code automation",
   "AI scripts",
-  "ChatGPT prompts",
-  "SaaS boilerplate",
-  "AI business ideas",
-  "WhatsApp AI agent",
   "MrBilton",
-  "Frankfurt AI founder",
-  "copy paste AI workflows",
-  "generative AI tools",
+  "founder in Germany",
 ];
+
+const startupNames = startups
+  .filter((startup) => !startup.summary.toLowerCase().startsWith("todo"))
+  .map((startup) => startup.name)
+  .join(", ");
+
+export const faqHeading = "Questions";
+
+export const faqIntro =
+  "Short answers about Bilton Taheri and the free script library.";
 
 export const faqs = [
   {
-    question: "What is MrBilton?",
-    answer:
-      "MrBilton is a free library of AI prompts, automation scripts, and n8n workflows taken from real production systems. Bilton is a solo founder in Frankfurt building AI products (Rackz, Fynteq, ImmoAgent) and sharing what actually works.",
+    question: "Who is Bilton Taheri?",
+    answer: `${profile.fullName} is a founder based in ${profile.location}. He builds AI-native and agentic products. The startups listed here are ${startupNames}. Way is an earlier project.`,
   },
   {
-    question: "How do I download the scripts and prompts?",
+    question: "What is this website?",
     answer:
-      "Enter your email on mrbilton.com once. You receive a link to the full library in your inbox. New prompts are sent automatically after each video. Individual resources (AI Business Finder, prompt packs, Notion blueprints, SaaS starters) each have their own page with email delivery.",
+      "This is Bilton's personal page. It covers his startups, a short story, and where he builds in public. It also holds a free library of AI prompts, scripts, and workflows.",
   },
   {
-    question: "Is the MrBilton script library free?",
+    question: "How do I get the scripts and prompts?",
     answer:
-      "Yes. The main video library is free — no course, no sales call. Some extended products (prompt packs, Notion templates, boilerplates) are paid; free tools like the AI Business Finder are included at no cost.",
+      "Enter your email on the homepage or on the library page. A link to the library arrives in your inbox. New prompts are sent when they are added. Some downloads have their own page and their own email.",
   },
   {
-    question: "What AI and automation topics are covered?",
+    question: "Is the script library free?",
     answer:
-      "Topics include n8n inbox automation, Claude content prompts, WhatsApp AI agents, Stripe recovery scripts, hook generation, PDF-to-agent workflows, Notion AI ops, and Next.js + Stripe SaaS starters.",
+      "The main library is free. There is no course and no sales call. Some extra products, including prompt packs, Notion templates, and boilerplates, are paid.",
   },
   {
-    question: "Who creates the content?",
+    question: "What does the library cover?",
     answer:
-      "Bilton (MrBilton) — solo founder in Frankfurt, Germany. Content is from live products and real revenue experiments, not generic guru material.",
-  },
-  {
-    question: "Does MrBilton offer custom AI automation projects?",
-    answer:
-      "Yes. Bilton takes a limited number of consulting builds: AI agents, business automation, and full systems. Contact hello@mrbilton.com.",
+      "Topics include n8n inbox automation, Claude prompts, WhatsApp AI agents, Stripe recovery scripts, hook writing, PDF-to-agent workflows, Notion setups, and Next.js and Stripe starters.",
   },
 ] as const;
 
