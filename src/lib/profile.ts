@@ -9,69 +9,108 @@ export const profile = {
   siteName: "Bilton Taheri",
   brand: "MrBilton",
   role: "Founder",
-  hook: "From interaction to transaction, I build AI-native and agentic products.",
-  quietLine: "Payments · Open banking · SEPA · AI agents · PropTech",
-  city: "Frankfurt",
+  productOwnerRole: "Founder and product owner",
+  hook: "I build AI-native and agentic products that handle real money and real customers.",
   country: "Germany",
   countryCode: "DE",
-  location: "Frankfurt, Germany",
+  location: "Germany",
   email: "hello@mrbilton.com",
   photo: {
     src: "/bilton.jpg",
-    alt: "Bilton Taheri",
+    alt: "Bilton Taheri, founder of Realto",
     width: 800,
     height: 785,
   },
-  navNote: "Frankfurt",
+  navNote: "Realto",
   socials: [
     { label: "X", href: "https://x.com/Biltonht" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/biltont/" },
     { label: "GitHub", href: "https://github.com/taheri-h" },
     { label: "Reddit", href: "https://www.reddit.com/user/Weird_Eye2089/" },
   ],
-  fynteq: {
-    href: "https://fynteq.com",
-    body: "I trade as Fynteq, a sole trader in Frankfurt, Germany. Payment and financial infrastructure across Stripe, Stripe Connect, PayPal, Adyen, Mollie, SEPA, and DATEV. Products include Rackz, WAY, TraderWize, eFinder, and DinuPay.",
-    linkLabel: "fynteq.com",
+  realto: {
+    name: "Realto",
+    href: "https://realto.pro",
+    tagline: "Make every real estate agency AI-native.",
+    lead: "An AI-native product for rental agencies in Germany. It handles tenant pre-qualification and inquiries.",
+    founderNote:
+      "Co-founded with Daniel Pietschmann. I am founder and product owner.",
+    status: "Building since May 2026",
+    linkLabel: "realto.pro",
   },
-  ventures: {
-    heading: "Ventures",
-    intro: "Current companies first. The log below is v1 to v7.",
-    current: [
-      {
-        name: "Realto",
-        href: "https://realto.pro",
-        line: "AI-native backoffice for rental brokers and property managers in Germany. Building since May 2026.",
-      },
+  secondary: {
+    heading: "Also building",
+    intro: "Payment and agent infrastructure alongside Realto.",
+    items: [
       {
         name: "Rackz",
         href: "https://getrackz.com",
-        line: "Stripe payment health and revenue recovery for SaaS and ecommerce. Since 2025.",
+        line: "Stripe payment monitoring and failed-payment recovery for SaaS and ecommerce. Since 2025.",
       },
       {
         name: "Prokura",
         href: "https://prokura.network",
         line: "Delegated payment authority for AI agents. Germany first, then the EU.",
       },
+      {
+        name: "Fynteq",
+        href: "https://fynteq.com",
+        line: "My sole-trader business in Germany. Payment and financial infrastructure across Stripe, Stripe Connect, PayPal, Adyen, Mollie, SEPA, and DATEV. Products include Rackz, WAY, TraderWize, eFinder, and DinuPay.",
+      },
     ],
   },
-  changelog: {
+  journey: {
+    heading: "Founder journey",
+    intro: "A path through payments, SaaS, and PropTech into Realto.",
     entries: [
-      { mark: "v1", title: "PROSEZ", meta: "2015-2020, Frankfurt" },
-      { mark: "v2", title: "TraderWize", meta: "2023-2024, Dubai" },
-      { mark: "v3", title: "Fynteq", meta: "Frankfurt" },
-      { mark: "v4", title: "WAY", meta: "2025, San Francisco" },
-      { mark: "v5", title: "Rackz", meta: "2025" },
-      { mark: "v6", title: "Prokura", meta: "Building" },
-      { mark: "v7", title: "Realto", meta: "Since May 2026" },
+      {
+        when: "2015-2020",
+        title: "PROSEZ",
+        text: "Built SaaS, CRM, ERP, and payment solutions for SMEs, from developer to co-founder and CEO.",
+      },
+      {
+        when: "2021-2023",
+        title: "MBA",
+        text: "FOM University of Applied Sciences.",
+      },
+      {
+        when: "2023-2024",
+        title: "TraderWize",
+        text: "Product lead for crypto trading analytics in Dubai.",
+      },
+      {
+        when: "2024-2025",
+        title: "Fynteq",
+        text: "Payment and financial infrastructure for startups in Europe and the US.",
+      },
+      {
+        when: "2025",
+        title: "WAY and Rackz",
+        text: "WAY in San Francisco. Rackz for Stripe payment health and revenue recovery.",
+      },
+      {
+        when: "2025-2026",
+        title: "Prokura",
+        text: "Delegated payment authority for AI agents.",
+      },
+      {
+        when: "2026",
+        title: "Realto",
+        text: "AI-native backoffice for rental brokers and property managers in Germany.",
+      },
+      {
+        when: "2026",
+        title: "Founders Foundation",
+        text: "Startup School Batch #20 and Founders Lab member.",
+      },
     ],
   },
   story: {
-    heading: "Founder story",
+    heading: "Why Realto",
     lines: [
-      "I build products that handle real money and real customers.",
-      "I am a founder and product builder with 10+ years across fintech, payments, SaaS, and PropTech.",
-      "Today I am building Realto and Prokura. Fynteq is where my payment ventures live.",
+      "Rental agencies live in inquiries, calls, and paperwork. Most of it repeats.",
+      "Realto brings AI agents into that work so teams qualify tenants faster and answer inquiries without losing the thread.",
+      "I have spent 10+ years building products across fintech, payments, and SaaS. Realto is where that meets PropTech in Germany.",
     ],
   },
   principles: {
@@ -79,15 +118,15 @@ export const profile = {
     items: [
       {
         title: "Real money, real customers",
-        body: "I build for moments when money and people are on the line.",
+        body: "I ship for workflows where people and payments cannot break.",
       },
       {
-        title: "Ship the whole way",
-        body: "From idea and strategy through build, launch, and scale.",
+        title: "AI-native, not a bolt-on",
+        body: "Agents belong in daily operations, not in a demo sidebar.",
       },
       {
-        title: "AI-native",
-        body: "AI agents and agentic workflows in everyday work, not as a side feature.",
+        title: "Ship end to end",
+        body: "From the first idea through launch, learning, and scale.",
       },
     ],
   },
@@ -101,7 +140,7 @@ export const profile = {
   },
   contact: {
     heading: "Contact",
-    body: "Frankfurt, Germany. Write me or follow the build.",
+    body: "Based in Germany. Write me or follow the build.",
     emailLabel: "Email",
   },
   alumniOf: "FOM University of Applied Sciences",
@@ -127,7 +166,8 @@ export const organizations = [
     name: "Realto",
     url: "https://realto.pro",
     description:
-      "Make every real estate agency AI-native. AI backoffice for rental brokers and property managers in Germany.",
+      "AI-native product for rental agencies in Germany. Tenant pre-qualification and inquiry handling for Makler and Hausverwaltung.",
+    primary: true,
   },
   {
     name: "Rackz",
@@ -145,7 +185,7 @@ export const organizations = [
     name: "Fynteq",
     url: "https://fynteq.com",
     description:
-      "Payment and financial infrastructure in Frankfurt, Germany. Sole trader studio behind Rackz, WAY, TraderWize, eFinder, and DinuPay.",
+      "German sole-trader business. Payment and financial infrastructure behind Rackz, WAY, TraderWize, eFinder, and DinuPay.",
   },
 ] as const;
 
@@ -165,7 +205,7 @@ export const startups: Startup[] = [
     href: "https://realto.pro",
     summary: "Make every real estate agency AI-native.",
     detail:
-      "AI backoffice for rental brokers and property managers in Germany. Co-founded with Daniel Pietschmann.",
+      "Tenant pre-qualification and inquiries for rental agencies in Germany. Co-founded with Daniel Pietschmann.",
     status: "Building, since May 2026",
     metric: "",
   },
@@ -173,7 +213,7 @@ export const startups: Startup[] = [
     name: "Rackz",
     href: "https://getrackz.com",
     summary:
-      "Stripe payment health and revenue recovery for SaaS and ecommerce.",
+      "Stripe payment monitoring and failed-payment recovery for SaaS and ecommerce.",
     status: "Since 2025",
     metric: "",
   },
@@ -188,8 +228,7 @@ export const startups: Startup[] = [
   {
     name: "Fynteq",
     href: "https://fynteq.com",
-    summary:
-      "Payment and financial infrastructure. Sole trader in Frankfurt, Germany.",
+    summary: "Payment and financial infrastructure. Sole trader in Germany.",
     status: "Current",
     metric: "",
   },

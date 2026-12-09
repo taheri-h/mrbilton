@@ -49,7 +49,7 @@ export function createMetadata({
     },
     other: {
       "geo.region": profile.countryCode,
-      "geo.placename": profile.city,
+      "geo.placename": profile.country,
       "content-language": "en",
     },
   };

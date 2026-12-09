@@ -5,6 +5,7 @@ import {
   defaultDescription,
   faqs,
   libraryFaqs,
+  personSameAs,
   siteName,
 } from "@/lib/seo";
 
@@ -19,13 +20,21 @@ export function buildLlmsTxt(extended: boolean): string {
     "",
     `> ${defaultDescription}`,
     "",
-    `${profile.fullName} (${profile.legalName}) is a founder in ${profile.location}. ${profile.hook}`,
+    `${profile.fullName} (${profile.legalName}) is the founder of Realto. ${profile.productOwnerRole} at Realto (${profile.realto.href}). ${profile.realto.lead}`,
     "",
-    `Fynteq (${profile.fynteq.href}): ${profile.fynteq.body}`,
+    `Co-founded with Daniel Pietschmann. ${profile.hook}`,
     "",
-    "## Ventures",
+    "## Realto (primary)",
     "",
-    ...startups.map(ventureLine),
+    `- ${profile.realto.name}: ${profile.realto.href}`,
+    `- ${profile.realto.tagline}`,
+    `- ${profile.realto.lead}`,
+    "",
+    "## Other ventures",
+    "",
+    ...startups
+      .filter((s) => s.name !== "Realto")
+      .map(ventureLine),
     "",
     "## Organizations",
     "",
@@ -35,20 +44,18 @@ export function buildLlmsTxt(extended: boolean): string {
     "",
     "Contact: " + profile.email,
     "",
-    "Social:",
-    "- LinkedIn: https://www.linkedin.com/in/biltont/",
-    "- X: https://x.com/Biltonht",
-    "- GitHub: https://github.com/taheri-h",
+    "sameAs:",
+    ...personSameAs().map((u) => `- ${u}`),
     "",
   ];
 
   if (extended) {
-    lines.push("## Founder story", "", ...profile.story.lines, "");
-    lines.push("## Changelog v1 to v7", "");
-    for (const entry of profile.changelog.entries) {
-      lines.push(`- ${entry.mark} ${entry.title} (${entry.meta})`);
+    lines.push("## Founder journey", "", profile.journey.intro, "");
+    for (const entry of profile.journey.entries) {
+      lines.push(`- ${entry.when} ${entry.title}: ${entry.text}`);
     }
-    lines.push("", "## FAQ", "");
+    lines.push("", "## Why Realto", "", ...profile.story.lines, "");
+    lines.push("## FAQ", "");
     for (const item of faqs) {
       lines.push(`### ${item.question}`, "", item.answer, "");
     }
@@ -75,10 +82,7 @@ export function buildLlmsTxt(extended: boolean): string {
   lines.push("");
 
   if (!extended) {
-    lines.push(
-      `Extended summary: ${absoluteUrl("/llms-full.txt")}`,
-      "",
-    );
+    lines.push(`Extended summary: ${absoluteUrl("/llms-full.txt")}`, "");
   }
 
   lines.push(`Sitemap: ${absoluteUrl("/sitemap.xml")}`, "");

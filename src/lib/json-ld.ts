@@ -14,6 +14,7 @@ import {
 export function homePageJsonLd() {
   const url = getSiteUrl();
   const personId = `${url}/#person`;
+  const realtoId = `${url}/#org-realto`;
 
   const orgNodes = organizations.map((org) => ({
     "@type": "Organization" as const,
@@ -22,6 +23,17 @@ export function homePageJsonLd() {
     url: org.url,
     description: org.description,
     founder: { "@id": personId },
+    ...(org.name === "Realto"
+      ? {
+          areaServed: { "@type": "Country", name: "Germany" },
+          knowsAbout: [
+            "Tenant pre-qualification",
+            "Rental agency software",
+            "PropTech",
+            "AI agents",
+          ],
+        }
+      : {}),
   }));
 
   return [
@@ -58,20 +70,16 @@ export function homePageJsonLd() {
       "@type": "Person",
       "@id": personId,
       name: profile.fullName,
-      alternateName: [
-        profile.legalName,
-        profile.shortName,
-        profile.brand,
-      ],
+      alternateName: [profile.legalName, profile.shortName, profile.brand],
       url,
       email: profile.email,
       jobTitle: profile.role,
       description: defaultDescription,
       image: absoluteUrl(profile.photo.src),
       sameAs: personSameAs(),
+      worksFor: { "@id": realtoId },
       address: {
         "@type": "PostalAddress",
-        addressLocality: profile.city,
         addressCountry: profile.countryCode,
       },
       homeLocation: {
@@ -79,7 +87,6 @@ export function homePageJsonLd() {
         name: profile.location,
         address: {
           "@type": "PostalAddress",
-          addressLocality: profile.city,
           addressCountry: profile.countryCode,
         },
       },
@@ -89,13 +96,14 @@ export function homePageJsonLd() {
       },
       knowsAbout: [
         "Realto",
+        "AI-native products",
+        "Agentic products",
+        "Tenant pre-qualification",
+        "PropTech",
         "Rackz",
         "Prokura",
         "Fynteq",
-        "AI-native products",
-        "Agentic products",
         "Payments",
-        "PropTech",
       ],
     },
     ...orgNodes,
