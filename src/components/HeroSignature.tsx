@@ -45,10 +45,14 @@ export function HeroSignature() {
       onMouseMove={onMove}
       onMouseLeave={reset}
     >
-      <h1 className="sig-h1">
-        <span className="sig-h1-base">{profile.shortName}</span>
+      <h1 className="sig-h1" aria-label={profile.shortName}>
+        <span className="sig-h1-base">
+          <span className="sig-h1-row">{profile.heroLines[0]}</span>
+          <span className="sig-h1-row">{profile.heroLines[1]}</span>
+        </span>
         <span className="sig-h1-glow" aria-hidden="true">
-          {profile.shortName}
+          <span className="sig-h1-row">{profile.heroLines[0]}</span>
+          <span className="sig-h1-row">{profile.heroLines[1]}</span>
         </span>
       </h1>
       <p className="sig-handle">{profile.handle}</p>

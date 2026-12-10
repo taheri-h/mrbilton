@@ -3,7 +3,7 @@ import Link from "next/link";
 import { HeroSignature } from "@/components/HeroSignature";
 import { JsonLd } from "@/components/JsonLd";
 import { NowBuilding } from "@/components/NowBuilding";
-import { PlacesMap } from "@/components/PlacesMap";
+import { PlacesGlobeLazy } from "@/components/PlacesGlobeLazy";
 import { RevealOnScroll } from "@/components/RevealOnScroll";
 import { Footer, TopBar } from "@/components/SiteChrome";
 import { homePageJsonLd } from "@/lib/json-ld";
@@ -27,6 +27,7 @@ export default function HomePage() {
     <>
       <JsonLd data={homePageJsonLd()} />
       <div className="site-grid" aria-hidden="true" />
+      <div className="site-ambient" aria-hidden="true" />
       <TopBar />
 
       <RevealOnScroll>
@@ -76,12 +77,16 @@ export default function HomePage() {
             </a>
           </section>
 
-          <section className="site-block rv" id="work" aria-labelledby="work-label">
-            <h2 id="work-label" className="mono-label">
-              Work
+          <section
+            className="site-block rv"
+            id="ventures"
+            aria-labelledby="ventures-label"
+          >
+            <h2 id="ventures-label" className="mono-label">
+              {profile.ventures.heading}
             </h2>
             <ul className="index-list">
-              {profile.moreProjects.items.map((item) => (
+              {profile.ventures.items.map((item) => (
                 <li key={item.name}>
                   {item.href ? (
                     <a
@@ -128,7 +133,7 @@ export default function HomePage() {
             <h2 id="places-heading" className="mono-label">
               {profile.places.heading}
             </h2>
-            <PlacesMap />
+            <PlacesGlobeLazy />
           </section>
 
           <section className="site-block rv" id="next" aria-labelledby="next-heading">
