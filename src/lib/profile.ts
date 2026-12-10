@@ -37,7 +37,7 @@ export const profile = {
     name: "Realto",
     href: "https://realto.pro",
     tagline: "Make every real estate agency AI-native.",
-    line: "AI-native operating system for Makler and Hausverwaltung.",
+    line: "AI-native operating system for real estate agents and property managers.",
     status: "Building since May 2026",
     roleLine: "I am the founder and product owner.",
   },
