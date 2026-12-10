@@ -50,4 +50,4 @@ Revisited in Chromium at **1440×900** and **390×844** (Dec 2026). Screenshots 
 
 ## Hero concept (this revision)
 
-**mrbilton is the headline:** ghost **MR BILTON** at max scale, interactive **Bilton** with cursor-lit acid, **mrbilton** mono handle, one-line founder identity. **Realto** is **Now**, not the H1.
+**One crisp H1: Bilton** at controlled scale (no clipped ghost stack), cursor-lit acid overlay, **mrbilton** handle, identity line, then the live **Now building Realto** strip **below** the name so nothing collides. **Realto** stays in **Now**, not the headline.

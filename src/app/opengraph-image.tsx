@@ -4,7 +4,7 @@ import { ImageResponse } from "next/og";
 import { profile } from "@/lib/profile";
 
 export const alt =
-  "Bilton Taheri, founder of Realto, building AI-native PropTech";
+  "Bilton (mrbilton), founder building AI-native and agentic products";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -48,7 +48,7 @@ export default async function OgImage() {
               textTransform: "uppercase",
             }}
           >
-            {profile.fullName}
+            {`Bilton · ${profile.handle}`}
           </div>
           <div
             style={{

@@ -32,8 +32,8 @@ export default function HomePage() {
       <RevealOnScroll>
         <main id="main-content" className="site-shell site-flow">
           <header className="site-hero rv">
-            <NowBuilding />
             <HeroSignature />
+            <NowBuilding />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               className="site-photo"

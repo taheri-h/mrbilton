@@ -61,8 +61,8 @@ export function rootMetadata(): Metadata {
   return {
     metadataBase: new URL(siteUrl),
     applicationName: profile.siteName,
-    creator: profile.fullName,
-    authors: [{ name: profile.fullName, url: siteUrl }],
+    creator: profile.shortName,
+    authors: [{ name: profile.shortName, url: siteUrl }],
     category: "technology",
     formatDetection: {
       email: false,

@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!resource) return { title: "Not found" };
 
   const title = `${resource.name} | ${siteName}`;
-  const description = `${resource.description} Scripts and prompts by email from ${profile.fullName}, ${profile.location}.`;
+  const description = `${resource.description} Scripts and prompts by email from Bilton (mrbilton), ${profile.location}.`;
 
   return createMetadata({
     title,

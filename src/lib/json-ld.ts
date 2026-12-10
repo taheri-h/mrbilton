@@ -69,10 +69,10 @@ export function homePageJsonLd() {
     {
       "@type": "Person",
       "@id": personId,
-      name: profile.fullName,
+      name: profile.shortName,
       alternateName: [
+        profile.fullName,
         profile.legalName,
-        profile.shortName,
         profile.brand,
         profile.handle,
       ],

@@ -8,7 +8,7 @@ import { libraryItems } from "@/lib/site-data";
 
 export const metadata: Metadata = createMetadata({
   title: `Script library | ${siteName}`,
-  description: `Free prompts, scripts, and workflows from ${profile.fullName}. Enter your email once to open the full library.`,
+  description: `Free prompts, scripts, and workflows from Bilton (mrbilton). Enter your email once to open the full library.`,
   path: "/library",
   keywords: [...keywords, "script library"],
 });
