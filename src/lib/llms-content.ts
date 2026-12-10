@@ -54,7 +54,14 @@ export function buildLlmsTxt(extended: boolean): string {
     for (const entry of profile.roadmap.entries) {
       lines.push(`- ${entry.when} ${entry.label}: ${entry.text}`);
     }
-    lines.push("", "## Intro", "", ...profile.intro, "");
+    lines.push(
+      "",
+      "## Intro",
+      "",
+      profile.introLead,
+      profile.proofLine,
+      "",
+    );
     lines.push("## FAQ", "");
     for (const item of faqs) {
       lines.push(`### ${item.question}`, "", item.answer, "");
