@@ -70,7 +70,7 @@ export default async function OgImage() {
               maxWidth: 640,
             }}
           >
-            {profile.realto.lead}
+            {profile.realto.line}
           </div>
         </div>
       </div>

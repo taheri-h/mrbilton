@@ -20,15 +20,15 @@ export function buildLlmsTxt(extended: boolean): string {
     "",
     `> ${defaultDescription}`,
     "",
-    `${profile.fullName} (${profile.legalName}) is the founder of Realto. ${profile.productOwnerRole} at Realto (${profile.realto.href}). ${profile.realto.lead}`,
+    `${profile.fullName} (${profile.legalName}) is the founder and product owner of Realto (${profile.realto.href}). ${profile.realto.line}`,
     "",
-    `Co-founded with Daniel Pietschmann. ${profile.hook}`,
+    profile.hook,
     "",
     "## Realto (primary)",
     "",
     `- ${profile.realto.name}: ${profile.realto.href}`,
     `- ${profile.realto.tagline}`,
-    `- ${profile.realto.lead}`,
+    `- ${profile.realto.line}`,
     "",
     "## Other ventures",
     "",
@@ -50,11 +50,11 @@ export function buildLlmsTxt(extended: boolean): string {
   ];
 
   if (extended) {
-    lines.push("## Founder journey", "", profile.journey.intro, "");
-    for (const entry of profile.journey.entries) {
-      lines.push(`- ${entry.when} ${entry.title}: ${entry.text}`);
+    lines.push("## Roadmap", "", profile.roadmap.intro, "");
+    for (const entry of profile.roadmap.entries) {
+      lines.push(`- ${entry.when} ${entry.label}: ${entry.text}`);
     }
-    lines.push("", "## Why Realto", "", ...profile.story.lines, "");
+    lines.push("", "## Intro", "", ...profile.intro, "");
     lines.push("## FAQ", "");
     for (const item of faqs) {
       lines.push(`### ${item.question}`, "", item.answer, "");

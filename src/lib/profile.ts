@@ -9,8 +9,11 @@ export const profile = {
   siteName: "Bilton Taheri",
   brand: "MrBilton",
   role: "Founder",
-  productOwnerRole: "Founder and product owner",
   hook: "I build AI-native and agentic products that handle real money and real customers.",
+  intro: [
+    "Right now I am building Realto for rental agencies in Germany.",
+    "10+ years across fintech, payments, SaaS, and PropTech led me here.",
+  ],
   country: "Germany",
   countryCode: "DE",
   location: "Germany",
@@ -21,7 +24,6 @@ export const profile = {
     width: 800,
     height: 785,
   },
-  navNote: "Realto",
   socials: [
     { label: "X", href: "https://x.com/Biltonht" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/biltont/" },
@@ -32,116 +34,89 @@ export const profile = {
     name: "Realto",
     href: "https://realto.pro",
     tagline: "Make every real estate agency AI-native.",
-    lead: "An AI-native product for rental agencies in Germany. It handles tenant pre-qualification and inquiries.",
-    founderNote:
-      "Co-founded with Daniel Pietschmann. I am founder and product owner.",
+    line: "Tenant pre-qualification and inquiries for Makler and Hausverwaltung.",
     status: "Building since May 2026",
-    linkLabel: "realto.pro",
+    roleLine: "I am the founder and product owner.",
   },
-  secondary: {
-    heading: "Also building",
-    intro: "Payment and agent infrastructure alongside Realto.",
+  moreProjects: {
+    heading: "More",
     items: [
       {
         name: "Rackz",
         href: "https://getrackz.com",
-        line: "Stripe payment monitoring and failed-payment recovery for SaaS and ecommerce. Since 2025.",
+        status: "Since 2025",
+        line: "Stripe payment monitoring and failed-payment recovery.",
       },
       {
         name: "Prokura",
         href: "https://prokura.network",
-        line: "Delegated payment authority for AI agents. Germany first, then the EU.",
+        status: "Building",
+        line: "Delegated payment authority for AI agents.",
       },
       {
         name: "Fynteq",
         href: "https://fynteq.com",
-        line: "My sole-trader business in Germany. Payment and financial infrastructure across Stripe, Stripe Connect, PayPal, Adyen, Mollie, SEPA, and DATEV. Products include Rackz, WAY, TraderWize, eFinder, and DinuPay.",
+        status: "Sole trader",
+        line: "My payment studio in Germany. Rackz, WAY, TraderWize, eFinder, DinuPay.",
       },
     ],
   },
-  journey: {
-    heading: "Founder journey",
-    intro: "A path through payments, SaaS, and PropTech into Realto.",
+  roadmap: {
+    heading: "Roadmap",
+    intro: "Newest first.",
     entries: [
       {
-        when: "2015-2020",
-        title: "PROSEZ",
-        text: "Built SaaS, CRM, ERP, and payment solutions for SMEs, from developer to co-founder and CEO.",
-      },
-      {
-        when: "2021-2023",
-        title: "MBA",
-        text: "FOM University of Applied Sciences.",
-      },
-      {
-        when: "2023-2024",
-        title: "TraderWize",
-        text: "Product lead for crypto trading analytics in Dubai.",
-      },
-      {
-        when: "2024-2025",
-        title: "Fynteq",
-        text: "Payment and financial infrastructure for startups in Europe and the US.",
-      },
-      {
-        when: "2025",
-        title: "WAY and Rackz",
-        text: "WAY in San Francisco. Rackz for Stripe payment health and revenue recovery.",
-      },
-      {
-        when: "2025-2026",
-        title: "Prokura",
-        text: "Delegated payment authority for AI agents.",
-      },
-      {
-        when: "2026",
-        title: "Realto",
+        when: "Now",
+        label: "Realto",
         text: "AI-native backoffice for rental brokers and property managers in Germany.",
       },
       {
         when: "2026",
-        title: "Founders Foundation",
+        label: "Founders Foundation",
         text: "Startup School Batch #20 and Founders Lab member.",
       },
-    ],
-  },
-  story: {
-    heading: "Why Realto",
-    lines: [
-      "Rental agencies live in inquiries, calls, and paperwork. Most of it repeats.",
-      "Realto brings AI agents into that work so teams qualify tenants faster and answer inquiries without losing the thread.",
-      "I have spent 10+ years building products across fintech, payments, and SaaS. Realto is where that meets PropTech in Germany.",
-    ],
-  },
-  principles: {
-    heading: "How I build",
-    items: [
       {
-        title: "Real money, real customers",
-        body: "I ship for workflows where people and payments cannot break.",
+        when: "2025-2026",
+        label: "Prokura",
+        text: "Delegated payment authority for AI agents.",
       },
       {
-        title: "AI-native, not a bolt-on",
-        body: "Agents belong in daily operations, not in a demo sidebar.",
+        when: "2025",
+        label: "WAY and Rackz",
+        text: "WAY in San Francisco. Rackz for Stripe payment health and recovery.",
       },
       {
-        title: "Ship end to end",
-        body: "From the first idea through launch, learning, and scale.",
+        when: "2024-2025",
+        label: "Fynteq",
+        text: "Payment and financial infrastructure for startups in Europe and the US.",
+      },
+      {
+        when: "2023-2024",
+        label: "TraderWize",
+        text: "Product lead for crypto trading analytics in Dubai.",
+      },
+      {
+        when: "2021-2023",
+        label: "MBA",
+        text: "FOM University of Applied Sciences.",
+      },
+      {
+        when: "2015-2020",
+        label: "PROSEZ",
+        text: "SaaS, CRM, ERP, and payments for SMEs. Developer, then founder and CEO.",
       },
     ],
   },
   build: {
-    heading: "Build in public",
-    body: "Code on GitHub. Notes on X. Free prompts and scripts by email.",
+    heading: "Library",
+    body: "I share prompts and scripts from the build on GitHub and X.",
     github: { label: "GitHub", href: "https://github.com/taheri-h" },
     x: { label: "X", href: "https://x.com/Biltonht" },
-    libraryLabel: "Open the script library",
-    libraryMicro: "No spam. Unsubscribe in one click.",
+    libraryLabel: "Open library",
+    libraryMicro: "Email unlock. No spam.",
   },
   contact: {
-    heading: "Contact",
-    body: "Based in Germany. Write me or follow the build.",
-    emailLabel: "Email",
+    body: "Germany. Say hi anytime.",
   },
   alumniOf: "FOM University of Applied Sciences",
   building: {
@@ -154,9 +129,6 @@ export const profile = {
       error: "GitHub did not load. The profile link still works.",
       linkLabel: "Open GitHub",
     },
-  },
-  library: {
-    id: "build",
   },
 } as const;
 
@@ -204,8 +176,7 @@ export const startups: Startup[] = [
     name: "Realto",
     href: "https://realto.pro",
     summary: "Make every real estate agency AI-native.",
-    detail:
-      "Tenant pre-qualification and inquiries for rental agencies in Germany. Co-founded with Daniel Pietschmann.",
+    detail: "Tenant pre-qualification and inquiries for rental agencies in Germany.",
     status: "Building, since May 2026",
     metric: "",
   },

@@ -17,7 +17,7 @@ export default function LibraryPage() {
   return (
     <>
       <div className="glow" aria-hidden="true" />
-      <TopBar note="Updated after every video" />
+      <TopBar />
       <main id="main-content" className="wrap library-page">
         <LibraryGate items={libraryItems} />
       </main>
