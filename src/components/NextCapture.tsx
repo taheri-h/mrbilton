@@ -43,13 +43,18 @@ export function NextCapture() {
         }),
       });
       const data = (await res.json()) as ApiOk | ApiErr;
-      if (!res.ok) {
+      if (
+        !res.ok ||
+        ("ok" in data && (data as { ok?: boolean }).ok === false)
+      ) {
         setStatus("error");
+        const payload = data as ApiOk & ApiErr;
         setNote(
-          ("error" in data && data.error) ||
+          payload.message ||
+            payload.error ||
             "Request failed. Use hello below or email direct.",
         );
-        setMailto(`mailto:${profile.email}`);
+        setMailto(payload.mailto ?? `mailto:${profile.email}`);
         return;
       }
       const ok = data as ApiOk;

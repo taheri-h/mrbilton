@@ -100,6 +100,48 @@ export async function sendLibraryEmail(to: string) {
   return { ok: true as const, dev: false };
 }
 
+const nextNotifyTo =
+  process.env.NEXT_SIGNUP_NOTIFY_TO?.trim() ?? "biltontaheri@gmail.com";
+
+export async function sendNextSignupNotify(
+  subscriberEmail: string,
+  meta: { source: string; at: string; ip?: string },
+) {
+  if (!resend) {
+    return { ok: false as const, error: "Resend not configured" };
+  }
+
+  const esc = (s: string) =>
+    s
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+
+  const html = `
+    <div style="font-family: system-ui, sans-serif; max-width: 520px; color: #111;">
+      <p style="font-size: 16px; font-weight: 600;">New mrbilton.com signup</p>
+      <p style="color: #444; line-height: 1.6;">
+        <strong>Email:</strong> ${esc(subscriberEmail)}<br />
+        <strong>Source:</strong> ${esc(meta.source)}<br />
+        <strong>Time (UTC):</strong> ${esc(meta.at)}<br />
+        ${meta.ip ? `<strong>IP:</strong> ${esc(meta.ip)}<br />` : ""}
+      </p>
+    </div>
+  `;
+
+  const { error } = await resend.emails.send({
+    from,
+    to: nextNotifyTo,
+    subject: `New mrbilton.com signup: ${subscriberEmail}`,
+    html,
+  });
+
+  if (error) {
+    return { ok: false as const, error: error.message };
+  }
+  return { ok: true as const, dev: false };
+}
+
 export async function sendResourceEmail(
   to: string,
   subject: string,
