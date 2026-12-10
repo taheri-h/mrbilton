@@ -46,12 +46,12 @@ export const faqIntro =
 export const faqs = [
   {
     question: "Who is Bilton Taheri?",
-    answer: `${profile.fullName} is the founder of Realto and builds AI-native and agentic products. He is founder and product owner at Realto, co-founded with Daniel Pietschmann. He also founded Rackz and Prokura and trades as Fynteq in Germany for payment infrastructure work.`,
+    answer: `${profile.fullName} is the founder of Realto and builds AI-native and agentic products. He is founder and product owner at Realto. He also founded Rackz and Prokura and trades as Fynteq in Germany for payment infrastructure work.`,
   },
   {
     question: "What is Realto?",
     answer:
-      "Realto is an AI-native product for rental agencies in Germany. It handles tenant pre-qualification and inquiries for rental brokers and property managers. Co-founded by Bilton Taheri and Daniel Pietschmann. Website: https://realto.pro",
+      "Realto is Bilton Taheri's AI-native product for rental agencies in Germany. It handles tenant pre-qualification and inquiries for rental brokers and property managers. Website: https://realto.pro",
   },
   {
     question: "What is Rackz?",

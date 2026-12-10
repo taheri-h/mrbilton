@@ -2216,3 +2216,354 @@ button:focus-visible {
     gap: 6px;
   }
 }
+
+/* Personal founder column (marclou-style) */
+.glow {
+  display: none;
+}
+
+.site-column {
+  width: 100%;
+  max-width: 34rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+.site-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 1.75rem;
+  padding-bottom: 1.75rem;
+  position: relative;
+  z-index: 10;
+}
+
+.site-logo {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: var(--fg);
+  text-decoration: none;
+  letter-spacing: -0.02em;
+}
+
+.site-logo:hover {
+  color: var(--acid);
+}
+
+.site-top-nav {
+  display: flex;
+  gap: 1.25rem;
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.site-top-nav a {
+  color: rgba(245, 243, 239, 0.55);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.site-top-nav a:hover {
+  color: var(--fg);
+}
+
+.site-intro {
+  padding-top: 2.5rem;
+  padding-bottom: 3.5rem;
+}
+
+.site-photo {
+  width: 72px;
+  height: auto;
+  border-radius: 12px;
+  display: block;
+  margin-bottom: 1.75rem;
+  border: 1px solid var(--border);
+}
+
+.site-name {
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 12vw, 4rem);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  margin: 0 0 1rem;
+}
+
+.site-hook {
+  font-size: 1.125rem;
+  line-height: 1.5;
+  margin: 0 0 1rem;
+  color: var(--fg);
+}
+
+.site-line {
+  font-size: 1rem;
+  line-height: 1.55;
+  margin: 0 0 0.65rem;
+  color: rgba(245, 243, 239, 0.72);
+}
+
+.site-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+}
+
+.site-social a {
+  font-size: 0.8125rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(245, 243, 239, 0.55);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.site-social a:hover {
+  color: var(--acid);
+}
+
+.site-block {
+  padding-bottom: 4.5rem;
+}
+
+.site-label {
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(245, 243, 239, 0.4);
+  margin: 0 0 1.25rem;
+  font-weight: 500;
+}
+
+.site-muted {
+  font-size: 0.8125rem;
+  color: rgba(245, 243, 239, 0.45);
+  margin: -0.75rem 0 1.25rem;
+}
+
+.site-links a {
+  font-size: 0.8125rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--fg);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.site-links a:hover {
+  color: var(--acid);
+}
+
+.project-focus {
+  padding-bottom: 0.5rem;
+}
+
+.project-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.35rem;
+}
+
+.project-row-focus {
+  margin-bottom: 0.75rem;
+}
+
+.project-name {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--fg);
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.25s ease;
+}
+
+.project-row:hover .project-name,
+.project-name:hover {
+  color: var(--acid);
+}
+
+.project-row-focus .project-name {
+  font-size: 2.75rem;
+}
+
+.project-status {
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--acid);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.project-tagline {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-style: italic;
+  color: rgba(245, 243, 239, 0.88);
+  margin: 0 0 0.75rem;
+  line-height: 1.35;
+}
+
+.project-line,
+.project-meta {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: rgba(245, 243, 239, 0.72);
+  margin: 0 0 0.5rem;
+}
+
+.project-url a {
+  font-size: 0.8125rem;
+  color: rgba(245, 243, 239, 0.45);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.project-url a:hover {
+  color: var(--fg);
+}
+
+.roadmap {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border);
+}
+
+.roadmap li {
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.2s ease;
+}
+
+.roadmap li:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.roadmap-when {
+  display: block;
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(245, 243, 239, 0.4);
+  margin-bottom: 0.35rem;
+}
+
+.roadmap-when:first-letter {
+  color: var(--acid);
+}
+
+.roadmap-label {
+  display: block;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.roadmap-text {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: rgba(245, 243, 239, 0.65);
+}
+
+.project-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.project-list li {
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.project-list li:first-child {
+  border-top: 1px solid var(--border);
+}
+
+.site-capture .pbox {
+  margin: 1.25rem 0 0;
+}
+
+.site-contact {
+  padding-bottom: 5rem;
+}
+
+.site-foot {
+  border-top: 1px solid var(--border);
+  padding: 1.5rem 0 2.5rem;
+  position: relative;
+  z-index: 10;
+}
+
+.site-foot-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.site-foot-link {
+  font-size: 0.75rem;
+  color: rgba(245, 243, 239, 0.45);
+  text-decoration: none;
+}
+
+.site-foot-link:hover {
+  color: var(--fg);
+}
+
+.site-column .min-faq {
+  margin-top: 2.5rem;
+}
+
+.site-column .min-faq .faq-title {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(245, 243, 239, 0.4);
+  font-weight: 500;
+}
+
+.site-column .min-faq .faq-intro {
+  display: none;
+}
+
+.site-column .min-faq .faq-item {
+  border-top: 1px solid var(--border);
+  padding: 1rem 0;
+}
+
+.site-column .min-faq .faq-item dt {
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.site-column .min-faq .faq-item dd {
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: rgba(245, 243, 239, 0.65);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-name,
+  .site-top-nav a,
+  .site-social a,
+  .roadmap li {
+    transition: none;
+  }
+}
