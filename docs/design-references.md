@@ -17,7 +17,7 @@ Revisited in Chromium at **1440×900** and **390×844** (Dec 2026). Screenshots 
 ## lochie.me
 
 - **Takeaways:** Ledger (when | what | note), hairlines, craft in rules not boxes.
-- **Used:** Compact ledger under ventures (MBA, PROSEZ, timeline) with no card UI.
+- **Used:** Compact ledger under ventures (PROSEZ, timeline) with no card UI.
 - **Pushed past:** Single merged **Work** block instead of separate roadmap section.
 
 ## webdesign.kernjosh.com

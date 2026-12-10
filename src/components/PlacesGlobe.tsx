@@ -7,9 +7,12 @@ import { profile } from "@/lib/profile";
 
 const ARC_PAIRS: [string, string][] = [
   ["socal", "sf"],
+  ["socal", "miami"],
+  ["miami", "sf"],
   ["sf", "nl"],
   ["nl", "frankfurt"],
   ["frankfurt", "dubai"],
+  ["dubai", "kl"],
   ["dubai", "socal"],
 ];
 

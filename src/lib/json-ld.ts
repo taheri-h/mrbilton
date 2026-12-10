@@ -27,6 +27,7 @@ export function homePageJsonLd() {
       ? {
           areaServed: { "@type": "Country", name: "Germany" },
           knowsAbout: [
+            "AI-native operating system",
             "Tenant pre-qualification",
             "Rental agency software",
             "PropTech",
@@ -97,10 +98,6 @@ export function homePageJsonLd() {
           "@type": "PostalAddress",
           addressCountry: profile.countryCode,
         },
-      },
-      alumniOf: {
-        "@type": "EducationalOrganization",
-        name: profile.alumniOf,
       },
       knowsAbout: [
         "Realto",

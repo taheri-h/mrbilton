@@ -3,6 +3,7 @@ import Link from "next/link";
 import { HeroSignature } from "@/components/HeroSignature";
 import { JsonLd } from "@/components/JsonLd";
 import { NowBuilding } from "@/components/NowBuilding";
+import { NextCapture } from "@/components/NextCapture";
 import { PlacesGlobeLazy } from "@/components/PlacesGlobeLazy";
 import { RevealOnScroll } from "@/components/RevealOnScroll";
 import { Footer, TopBar } from "@/components/SiteChrome";
@@ -125,11 +126,7 @@ export default function HomePage() {
             </div>
           </section>
 
-          <section
-            className="site-block rv site-block-bleed"
-            id="places"
-            aria-labelledby="places-heading"
-          >
+          <section className="site-block rv" id="places" aria-labelledby="places-heading">
             <h2 id="places-heading" className="mono-label">
               {profile.places.heading}
             </h2>
@@ -141,6 +138,7 @@ export default function HomePage() {
               {profile.beyond.heading}
             </h2>
             <p className="body-copy body-tight">{profile.beyond.body}</p>
+            <NextCapture />
           </section>
 
           <footer className="site-block rv site-contact" id="contact">
