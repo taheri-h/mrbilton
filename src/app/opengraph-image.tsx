@@ -3,7 +3,8 @@ import path from "node:path";
 import { ImageResponse } from "next/og";
 import { profile } from "@/lib/profile";
 
-export const alt = `${profile.fullName}, founder building AI-native and agentic products`;
+export const alt =
+  "Bilton Taheri, founder of Realto, building AI-native PropTech";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -20,7 +21,7 @@ export default async function OgImage() {
           display: "flex",
           flexDirection: "row",
           alignItems: "center",
-          background: "#070707",
+          background: "#0a0a0a",
           padding: "48px 56px",
         }}
       >
@@ -29,7 +30,7 @@ export default async function OgImage() {
           width={320}
           height={314}
           alt=""
-          style={{ borderRadius: 24 }}
+          style={{ borderRadius: 20 }}
         />
         <div
           style={{
@@ -41,9 +42,9 @@ export default async function OgImage() {
         >
           <div
             style={{
-              fontSize: 22,
-              letterSpacing: 4,
-              color: "#c8ff00",
+              fontSize: 20,
+              letterSpacing: 3,
+              color: "#d4d0c8",
               textTransform: "uppercase",
             }}
           >
@@ -51,24 +52,25 @@ export default async function OgImage() {
           </div>
           <div
             style={{
-              fontSize: 42,
-              fontWeight: 700,
-              color: "#edebe5",
-              lineHeight: 1.15,
-              marginTop: 20,
-              maxWidth: 680,
+              fontSize: 56,
+              fontWeight: 400,
+              color: "#f5f3ef",
+              lineHeight: 1.05,
+              marginTop: 16,
             }}
           >
-            {profile.hook}
+            Founder of Realto
           </div>
           <div
             style={{
-              marginTop: 24,
-              fontSize: 24,
-              color: "rgba(237,235,229,0.55)",
+              marginTop: 20,
+              fontSize: 26,
+              color: "rgba(245,243,239,0.72)",
+              lineHeight: 1.35,
+              maxWidth: 640,
             }}
           >
-            {`${profile.role} in ${profile.location}`}
+            {profile.realto.lead}
           </div>
         </div>
       </div>
