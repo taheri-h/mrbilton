@@ -2,15 +2,12 @@
 
 import { useId, useRef, useState } from "react";
 import { profile } from "@/lib/profile";
+import { isValidEmail } from "@/lib/validate-email";
 
-type ApiOk = {
-  ok: true;
-  message?: string;
-  mailto?: string;
-  contactSynced?: boolean;
-};
+const FORMSUBMIT_URL =
+  "https://formsubmit.co/ajax/biltontaheri@gmail.com";
 
-type ApiErr = { error?: string };
+type FormSubmitOk = { success?: string; message?: string };
 
 export function NextCapture() {
   const inputId = useId();
@@ -26,41 +23,61 @@ export function NextCapture() {
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (status === "loading") return;
+
+    const honey = hpRef.current?.value ?? "";
+    if (honey.trim()) {
+      setStatus("done");
+      setNote("access queued.");
+      setValue("");
+      return;
+    }
+
     const email = value.trim().toLowerCase();
-    if (!email) return;
+    if (!email || !isValidEmail(email)) {
+      setStatus("error");
+      setNote("Enter a valid email.");
+      setMailto(`mailto:${profile.email}`);
+      return;
+    }
 
     setStatus("loading");
     setNote("");
     setMailto(null);
 
     try {
-      const res = await fetch("/api/next-subscribe", {
+      const res = await fetch(FORMSUBMIT_URL, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
         body: JSON.stringify({
           email,
-          website: hpRef.current?.value ?? "",
+          _subject: `New mrbilton.com signup: ${email}`,
+          _template: "table",
+          _captcha: "false",
+          _honey: "",
+          source: "next",
+          signed_up_at: new Date().toISOString(),
         }),
       });
-      const data = (await res.json()) as ApiOk | ApiErr;
-      if (
-        !res.ok ||
-        ("ok" in data && (data as { ok?: boolean }).ok === false)
-      ) {
+
+      let data: FormSubmitOk | null = null;
+      try {
+        data = (await res.json()) as FormSubmitOk;
+      } catch {
+        data = null;
+      }
+
+      if (!res.ok) {
         setStatus("error");
-        const payload = data as ApiOk & ApiErr;
-        setNote(
-          payload.message ||
-            payload.error ||
-            "Request failed. Use hello below or email direct.",
-        );
-        setMailto(payload.mailto ?? `mailto:${profile.email}`);
+        setNote("Request failed. Use hello below or email direct.");
+        setMailto(`mailto:${profile.email}`);
         return;
       }
-      const ok = data as ApiOk;
+
       setStatus("done");
-      setNote(ok.message ?? "> access queued.");
-      if (ok.mailto) setMailto(ok.mailto);
+      setNote(data?.message || data?.success || "access queued.");
       setValue("");
     } catch {
       setStatus("error");
@@ -70,11 +87,7 @@ export function NextCapture() {
   }
 
   return (
-    <form
-      className="next-capture"
-      onSubmit={onSubmit}
-      noValidate
-    >
+    <form className="next-capture" onSubmit={onSubmit} noValidate>
       <label htmlFor={inputId} className="visually-hidden">
         Email for updates on what is next
       </label>
@@ -114,7 +127,7 @@ export function NextCapture() {
         id={hpId}
         className="next-capture-hp"
         type="text"
-        name="website"
+        name="_honey"
         tabIndex={-1}
         autoComplete="off"
         aria-hidden="true"
