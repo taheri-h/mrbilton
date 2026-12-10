@@ -10,16 +10,15 @@ export function getSiteUrl(): string {
 export const siteName = profile.siteName;
 
 export const defaultTitle =
-  "Bilton Taheri (mrbilton): founder building AI-native and agentic products";
+  "Bilton (mrbilton): founder building AI-native and agentic products";
 
 export const defaultDescription =
-  "Bilton Taheri (mrbilton) is a founder building AI-native and agentic products. Building Realto now. Ventures include Rackz, Prokura, Fynteq, WAY, and TraderWize. Build in public from Germany.";
+  "Bilton (mrbilton) builds AI-native and agentic products. Building Realto now. Rackz, Prokura, Fynteq, WAY, TraderWize. Build in public from Germany.";
 
 export const keywords = [
-  "Bilton Taheri",
   "mrbilton",
   "MrBilton",
-  "Bilton Taheri founder",
+  "Bilton founder",
   "founder",
   "AI-native founder",
   "agentic products",
@@ -55,13 +54,13 @@ export const faqIntro =
 
 export const faqs = [
   {
-    question: "Who is Bilton Taheri?",
-    answer: `${profile.fullName} (mrbilton) is a founder building AI-native and agentic products. He is founder and product owner of Realto. He also founded Rackz, built WAY as an AI advisory app, led TraderWize in Dubai, and trades as Fynteq in Germany.`,
+    question: "Who is Bilton (mrbilton)?",
+    answer: `Bilton (mrbilton) is a founder building AI-native and agentic products. Founder and product owner of Realto. Also founded Rackz, built WAY as an AI advisory app, led TraderWize in Dubai, and trades as Fynteq in Germany.`,
   },
   {
     question: "What is Realto?",
     answer:
-      "Realto is Bilton Taheri's AI-native product for rental agencies in Germany. It handles tenant pre-qualification and inquiries for rental brokers and property managers. Website: https://realto.pro",
+      "Realto is Bilton's AI-native product for rental agencies in Germany. Tenant pre-qualification and inquiries for rental brokers and property managers. Website: https://realto.pro",
   },
   {
     question: "What is Rackz?",
@@ -75,17 +74,17 @@ export const faqs = [
   },
   {
     question: "What is Fynteq?",
-    answer: `Fynteq is the German sole-trader business ${profile.fullName} runs his products through. Payment and financial infrastructure in Europe and the US. Website: https://fynteq.com`,
+    answer: `Fynteq is the German sole-trader business Bilton runs his products through. Payment and financial infrastructure in Europe and the US. Website: https://fynteq.com`,
   },
   {
     question: "What is WAY?",
     answer:
-      "WAY is an AI advisory app Bilton Taheri built in San Francisco in 2025.",
+      "WAY is an AI advisory app Bilton built in San Francisco in 2025.",
   },
   {
     question: "What is TraderWize?",
     answer:
-      "TraderWize is a crypto trading analytics product. Bilton Taheri was product lead in Dubai, 2023-2024.",
+      "TraderWize is a crypto trading analytics product. Bilton was product lead in Dubai, 2023-2024.",
   },
 ] as const;
 

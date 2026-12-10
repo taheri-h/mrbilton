@@ -5,7 +5,7 @@ import { profile } from "@/lib/profile";
 
 export function HeroSignature() {
   const wrap = useRef<HTMLDivElement>(null);
-  const [pos, setPos] = useState({ x: 0.5, y: 0.35 });
+  const [pos, setPos] = useState({ x: 0.5, y: 0.45 });
   const [motionOk, setMotionOk] = useState(false);
 
   useEffect(() => {
@@ -29,16 +29,13 @@ export function HeroSignature() {
   );
 
   const reset = useCallback(() => {
-    setPos({ x: 0.5, y: 0.35 });
+    setPos({ x: 0.5, y: 0.45 });
   }, []);
 
-  const style =
-    motionOk && wrap.current
-      ? ({
-          "--sig-x": `${pos.x * 100}%`,
-          "--sig-y": `${pos.y * 100}%`,
-        } as React.CSSProperties)
-      : undefined;
+  const style = {
+    "--sig-x": `${pos.x * 100}%`,
+    "--sig-y": `${pos.y * 100}%`,
+  } as React.CSSProperties;
 
   return (
     <div
@@ -48,13 +45,9 @@ export function HeroSignature() {
       onMouseMove={onMove}
       onMouseLeave={reset}
     >
-      <p className="sig-stack" aria-hidden="true">
-        <span>MR</span>
-        <span>BILTON</span>
-      </p>
-      <h1 className="sig-title">
-        <span className="sig-title-base">{profile.shortName}</span>
-        <span className="sig-title-glow" aria-hidden="true">
+      <h1 className="sig-h1">
+        <span className="sig-h1-base">{profile.shortName}</span>
+        <span className="sig-h1-glow" aria-hidden="true">
           {profile.shortName}
         </span>
       </h1>

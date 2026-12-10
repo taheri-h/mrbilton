@@ -6,14 +6,14 @@ export const profile = {
   shortName: "Bilton",
   fullName: "Bilton Taheri",
   legalName: "Bilton H. Taheri",
-  siteName: "Bilton Taheri",
+  siteName: "Bilton",
   brand: "MrBilton",
   handle: "mrbilton",
   role: "Founder",
   identityLine: "Founder building AI-native and agentic products.",
   hook: "I build AI-native and agentic products that handle real money and real customers.",
   introLead:
-    "Bilton Taheri (mrbilton). Founder building AI-native and agentic products. Building Realto now.",
+    "mrbilton. Founder building AI-native and agentic products. Building Realto now.",
   proofLine: "10+ years. Fintech, payments, SaaS, PropTech.",
   country: "Germany",
   countryCode: "DE",
@@ -22,7 +22,7 @@ export const profile = {
   email: "biltontaheri@gmail.com",
   photo: {
     src: "/bilton.jpg",
-    alt: "Bilton Taheri, mrbilton",
+    alt: "Bilton, founder mrbilton",
     width: 800,
     height: 785,
   },
@@ -186,7 +186,7 @@ export const organizations = [
     name: "Fynteq",
     url: "https://fynteq.com",
     description:
-      "German sole-trader business. Bilton Taheri runs his products through Fynteq.",
+      "German sole-trader business. Bilton runs his products through Fynteq.",
   },
 ] as const;
 
