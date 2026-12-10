@@ -1,14 +1,6 @@
-import { Instrument_Serif, Inter_Tight } from "next/font/google";
+import { GeistMono } from "geist/font/mono";
+import { GeistSans } from "geist/font/sans";
 
-export const fontSans = Inter_Tight({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-sans",
-});
-
-export const fontDisplay = Instrument_Serif({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-display",
-  weight: "400",
-});
+/** Geist Sans + Mono (same stack as marclou.com). OFL-style Vercel license via geist package. */
+export const fontSans = GeistSans;
+export const fontMono = GeistMono;

@@ -10,10 +10,9 @@ export const profile = {
   brand: "MrBilton",
   role: "Founder",
   hook: "I build AI-native and agentic products that handle real money and real customers.",
-  intro: [
-    "Right now I am building Realto for rental agencies in Germany.",
-    "10+ years across fintech, payments, SaaS, and PropTech led me here.",
-  ],
+  introLead:
+    "I'm Bilton, founder of Realto. I build AI-native and agentic products for rental agencies in Germany.",
+  proofLine: "10+ years across fintech, payments, SaaS, and PropTech.",
   country: "Germany",
   countryCode: "DE",
   location: "Germany",

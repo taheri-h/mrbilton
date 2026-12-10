@@ -3,6 +3,7 @@ import Link from "next/link";
 import { EmailCapture } from "@/components/EmailCapture";
 import { FaqSection } from "@/components/FaqSection";
 import { JsonLd } from "@/components/JsonLd";
+import { NowBuilding } from "@/components/NowBuilding";
 import { RevealOnScroll } from "@/components/RevealOnScroll";
 import { Footer, TopBar } from "@/components/SiteChrome";
 import { homePageJsonLd } from "@/lib/json-ld";
@@ -23,11 +24,27 @@ export default function HomePage() {
   return (
     <>
       <JsonLd data={homePageJsonLd()} />
+      <div className="site-grid" aria-hidden="true" />
       <TopBar />
 
       <RevealOnScroll>
-        <main id="main-content" className="site-column">
-          <header className="site-intro rv">
+        <main id="main-content" className="site-shell">
+          <header className="site-hero rv">
+            <NowBuilding />
+            <div className="hero-moment">
+              <h1 className="hero-display">
+                <a href={r.href} target="_blank" rel="noreferrer">
+                  {r.name}
+                </a>
+              </h1>
+              <p className="hero-identity">
+                {profile.fullName}
+                <span className="hero-dot" aria-hidden="true">
+                  ·
+                </span>
+                founder
+              </p>
+            </div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               className="site-photo"
@@ -36,95 +53,101 @@ export default function HomePage() {
               width={profile.photo.width}
               height={profile.photo.height}
             />
-            <h1 className="site-name">{profile.shortName}</h1>
-            <p className="site-hook">{profile.hook}</p>
-            {profile.intro.map((line) => (
-              <p className="site-line" key={line}>
-                {line}
-              </p>
-            ))}
-            <ul className="site-social">
+            <p className="intro-lead">{profile.introLead}</p>
+            <p className="intro-proof">{profile.proofLine}</p>
+            <nav className="mono-nav" aria-label="Links">
+              <a href={`mailto:${profile.email}`}>Email</a>
+              <span aria-hidden="true">·</span>
               {profile.socials.map((social) => (
-                <li key={social.href}>
-                  <a href={social.href} target="_blank" rel="me noreferrer">
-                    {social.label}
-                  </a>
-                </li>
+                <a
+                  key={social.href}
+                  href={social.href}
+                  target="_blank"
+                  rel="me noreferrer"
+                >
+                  {social.label}
+                </a>
               ))}
-            </ul>
+            </nav>
           </header>
 
-          <section className="site-block rv" id="realto" aria-labelledby="realto-label">
-            <div className="project-focus">
-              <h2 id="realto-label" className="visually-hidden">
-                {r.name}
-              </h2>
-              <div className="project-row project-row-focus">
-                <a className="project-name" href={r.href} target="_blank" rel="noreferrer">
-                  {r.name}
-                </a>
-                <span className="project-status">{r.status}</span>
+          <section className="site-block rv" id="realto" aria-labelledby="focus-label">
+            <h2 id="focus-label" className="mono-label">
+              Focus
+            </h2>
+            <div className="focus-card">
+              <div className="focus-top">
+                <span className="status-pill">{r.status}</span>
               </div>
-              <p className="project-tagline">{r.tagline}</p>
-              <p className="project-line">{r.line}</p>
-              <p className="project-meta">{r.roleLine}</p>
-              <p className="project-url">
-                <a href={r.href} target="_blank" rel="noreferrer">
-                  {linkHost(r.href)}
-                </a>
-              </p>
+              <p className="focus-tagline">{r.tagline}</p>
+              <p className="focus-line">{r.line}</p>
+              <p className="focus-meta">{r.roleLine}</p>
+              <a className="focus-link" href={r.href} target="_blank" rel="noreferrer">
+                {linkHost(r.href)}
+                <span className="row-arrow" aria-hidden="true">
+                  ↗
+                </span>
+              </a>
             </div>
           </section>
 
           <section className="site-block rv" id="roadmap" aria-labelledby="roadmap-heading">
-            <h2 id="roadmap-heading" className="site-label">
+            <h2 id="roadmap-heading" className="mono-label">
               {profile.roadmap.heading}
             </h2>
             <p className="site-muted">{profile.roadmap.intro}</p>
-            <ol className="roadmap">
-              {profile.roadmap.entries.map((entry) => (
-                <li key={`${entry.when}-${entry.label}`}>
-                  <span className="roadmap-when">{entry.when}</span>
-                  <span className="roadmap-label">{entry.label}</span>
-                  <p className="roadmap-text">{entry.text}</p>
-                </li>
-              ))}
-            </ol>
+            <div className="ledger-wrap">
+              <div className="ledger-head" aria-hidden="true">
+                <span>When</span>
+                <span>What</span>
+                <span>Note</span>
+              </div>
+              <ol className="ledger">
+                {profile.roadmap.entries.map((entry) => (
+                  <li key={`${entry.when}-${entry.label}`}>
+                    <span className="ledger-when">{entry.when}</span>
+                    <span className="ledger-label">{entry.label}</span>
+                    <span className="ledger-text">{entry.text}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
           </section>
 
           <section className="site-block rv" id="more" aria-labelledby="more-heading">
-            <h2 id="more-heading" className="site-label">
+            <h2 id="more-heading" className="mono-label">
               {profile.moreProjects.heading}
             </h2>
-            <ul className="project-list">
+            <ul className="index-list">
               {profile.moreProjects.items.map((item) => (
                 <li key={item.name}>
-                  <div className="project-row">
-                    <a className="project-name" href={item.href} target="_blank" rel="noreferrer">
-                      {item.name}
-                    </a>
-                    <span className="project-status">{item.status}</span>
-                  </div>
-                  <p className="project-line">{item.line}</p>
+                  <a className="index-row" href={item.href} target="_blank" rel="noreferrer">
+                    <span className="index-name">{item.name}</span>
+                    <span className="index-desc">{item.line}</span>
+                    <span className="index-meta">{item.status}</span>
+                    <span className="row-arrow" aria-hidden="true">
+                      ↗
+                    </span>
+                  </a>
                 </li>
               ))}
             </ul>
           </section>
 
           <section className="site-block rv" id="library" aria-labelledby="library-heading">
-            <h2 id="library-heading" className="site-label">
+            <h2 id="library-heading" className="mono-label">
               {profile.build.heading}
             </h2>
-            <p className="site-line">{profile.build.body}</p>
-            <p className="site-links">
+            <p className="body-copy">{profile.build.body}</p>
+            <p className="mono-nav mono-nav-inline">
               <a href={profile.build.github.href} target="_blank" rel="me noreferrer">
                 {profile.build.github.label}
               </a>
-              <span aria-hidden="true"> · </span>
+              <span aria-hidden="true">·</span>
               <a href={profile.build.x.href} target="_blank" rel="me noreferrer">
                 {profile.build.x.label}
               </a>
-              <span aria-hidden="true"> · </span>
+              <span aria-hidden="true">·</span>
               <Link href="/library">{profile.build.libraryLabel}</Link>
             </p>
             <div className="site-capture">
@@ -134,8 +157,8 @@ export default function HomePage() {
           </section>
 
           <footer className="site-block rv site-contact" id="contact">
-            <p className="site-line">{profile.contact.body}</p>
-            <p className="site-links">
+            <p className="body-copy">{profile.contact.body}</p>
+            <p className="mono-nav mono-nav-inline">
               <a href={`mailto:${profile.email}`}>{profile.email}</a>
             </p>
             <FaqSection />
