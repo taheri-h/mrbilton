@@ -70,7 +70,12 @@ export function homePageJsonLd() {
       "@type": "Person",
       "@id": personId,
       name: profile.fullName,
-      alternateName: [profile.legalName, profile.shortName, profile.brand],
+      alternateName: [
+        profile.legalName,
+        profile.shortName,
+        profile.brand,
+        profile.handle,
+      ],
       url,
       email: profile.email,
       jobTitle: profile.role,

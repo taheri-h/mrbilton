@@ -20,7 +20,7 @@ export function buildLlmsTxt(extended: boolean): string {
     "",
     `> ${defaultDescription}`,
     "",
-    `${profile.fullName} (${profile.legalName}) is the founder and product owner of Realto (${profile.realto.href}). ${profile.realto.line}`,
+    `${profile.fullName} (${profile.handle}, ${profile.legalName}) is a founder building AI-native and agentic products. Building ${profile.realto.name} now (${profile.realto.href}). ${profile.realto.line}`,
     "",
     profile.hook,
     "",

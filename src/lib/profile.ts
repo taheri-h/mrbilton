@@ -8,11 +8,13 @@ export const profile = {
   legalName: "Bilton H. Taheri",
   siteName: "Bilton Taheri",
   brand: "MrBilton",
+  handle: "mrbilton",
   role: "Founder",
+  identityLine: "Founder building AI-native and agentic products.",
   hook: "I build AI-native and agentic products that handle real money and real customers.",
   introLead:
-    "I'm Bilton, founder of Realto. I build AI-native and agentic products for rental agencies in Germany.",
-  proofLine: "10+ years across fintech, payments, SaaS, and PropTech.",
+    "Bilton Taheri (mrbilton). Founder building AI-native and agentic products. Building Realto now.",
+  proofLine: "10+ years. Fintech, payments, SaaS, PropTech.",
   country: "Germany",
   countryCode: "DE",
   location: "Germany",
@@ -20,7 +22,7 @@ export const profile = {
   email: "biltontaheri@gmail.com",
   photo: {
     src: "/bilton.jpg",
-    alt: "Bilton Taheri, founder of Realto",
+    alt: "Bilton Taheri, mrbilton",
     width: 800,
     height: 785,
   },
@@ -128,7 +130,6 @@ export const profile = {
     libraryMicro: "Email unlock. No spam.",
   },
   contact: {
-    body: "Germany. Say hi anytime.",
     helloLabel: "hello",
   },
   places: {

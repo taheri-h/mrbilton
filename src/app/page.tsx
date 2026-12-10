@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { EmailCapture } from "@/components/EmailCapture";
-import { FaqSection } from "@/components/FaqSection";
+import { HeroSignature } from "@/components/HeroSignature";
 import { JsonLd } from "@/components/JsonLd";
 import { NowBuilding } from "@/components/NowBuilding";
 import { PlacesMap } from "@/components/PlacesMap";
@@ -9,7 +8,7 @@ import { RevealOnScroll } from "@/components/RevealOnScroll";
 import { Footer, TopBar } from "@/components/SiteChrome";
 import { homePageJsonLd } from "@/lib/json-ld";
 import { createMetadata } from "@/lib/metadata";
-import { profile, linkHost } from "@/lib/profile";
+import { profile } from "@/lib/profile";
 import { defaultDescription, defaultTitle, keywords } from "@/lib/seo";
 
 export const metadata: Metadata = createMetadata({
@@ -18,6 +17,8 @@ export const metadata: Metadata = createMetadata({
   path: "/",
   keywords: [...keywords],
 });
+
+const logEntries = profile.roadmap.entries.filter((e) => e.when !== "Now");
 
 export default function HomePage() {
   const r = profile.realto;
@@ -29,23 +30,10 @@ export default function HomePage() {
       <TopBar />
 
       <RevealOnScroll>
-        <main id="main-content" className="site-shell">
+        <main id="main-content" className="site-shell site-flow">
           <header className="site-hero rv">
             <NowBuilding />
-            <div className="hero-moment">
-              <h1 className="hero-display">
-                <a href={r.href} target="_blank" rel="noreferrer">
-                  {r.name}
-                </a>
-              </h1>
-              <p className="hero-identity">
-                {profile.fullName}
-                <span className="hero-dot" aria-hidden="true">
-                  ·
-                </span>
-                founder
-              </p>
-            </div>
+            <HeroSignature />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               className="site-photo"
@@ -54,10 +42,10 @@ export default function HomePage() {
               width={profile.photo.width}
               height={profile.photo.height}
             />
-            <p className="intro-lead">{profile.introLead}</p>
-            <p className="intro-proof">{profile.proofLine}</p>
-            <nav className="mono-nav" aria-label="Links">
+            <nav className="mono-nav hero-links" aria-label="Links">
               <a href={`mailto:${profile.email}`}>{profile.contact.helloLabel}</a>
+              <span aria-hidden="true">·</span>
+              <Link href="/library">library</Link>
               <span aria-hidden="true">·</span>
               {profile.socials.map((social) => (
                 <a
@@ -72,52 +60,23 @@ export default function HomePage() {
             </nav>
           </header>
 
-          <section className="site-block rv" id="realto" aria-labelledby="focus-label">
-            <h2 id="focus-label" className="mono-label">
-              Focus
+          <section className="site-block rv" id="now" aria-labelledby="now-label">
+            <h2 id="now-label" className="mono-label">
+              Now
             </h2>
-            <div className="focus-card">
-              <div className="focus-top">
-                <span className="status-pill">{r.status}</span>
-              </div>
-              <p className="focus-tagline">{r.tagline}</p>
-              <p className="focus-line">{r.line}</p>
-              <p className="focus-meta">{r.roleLine}</p>
-              <a className="focus-link" href={r.href} target="_blank" rel="noreferrer">
-                {linkHost(r.href)}
-                <span className="row-arrow" aria-hidden="true">
-                  ↗
-                </span>
-              </a>
-            </div>
+            <a className="now-row" href={r.href} target="_blank" rel="noreferrer">
+              <span className="now-row-name">{r.name}</span>
+              <span className="now-row-desc">{r.line}</span>
+              <span className="now-row-meta">{r.status}</span>
+              <span className="row-arrow" aria-hidden="true">
+                ↗
+              </span>
+            </a>
           </section>
 
-          <section className="site-block rv" id="roadmap" aria-labelledby="roadmap-heading">
-            <h2 id="roadmap-heading" className="mono-label">
-              {profile.roadmap.heading}
-            </h2>
-            <p className="site-muted">{profile.roadmap.intro}</p>
-            <div className="ledger-wrap">
-              <div className="ledger-head" aria-hidden="true">
-                <span>When</span>
-                <span>What</span>
-                <span>Note</span>
-              </div>
-              <ol className="ledger">
-                {profile.roadmap.entries.map((entry) => (
-                  <li key={`${entry.when}-${entry.label}`}>
-                    <span className="ledger-when">{entry.when}</span>
-                    <span className="ledger-label">{entry.label}</span>
-                    <span className="ledger-text">{entry.text}</span>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </section>
-
-          <section className="site-block rv" id="more" aria-labelledby="more-heading">
-            <h2 id="more-heading" className="mono-label">
-              {profile.moreProjects.heading}
+          <section className="site-block rv" id="work" aria-labelledby="work-label">
+            <h2 id="work-label" className="mono-label">
+              Work
             </h2>
             <ul className="index-list">
               {profile.moreProjects.items.map((item) => (
@@ -146,52 +105,44 @@ export default function HomePage() {
                 </li>
               ))}
             </ul>
-          </section>
-
-          <section className="site-block rv" id="library" aria-labelledby="library-heading">
-            <h2 id="library-heading" className="mono-label">
-              {profile.build.heading}
-            </h2>
-            <p className="body-copy">{profile.build.body}</p>
-            <p className="mono-nav mono-nav-inline">
-              <a href={profile.build.github.href} target="_blank" rel="me noreferrer">
-                {profile.build.github.label}
-              </a>
-              <span aria-hidden="true">·</span>
-              <a href={profile.build.x.href} target="_blank" rel="me noreferrer">
-                {profile.build.x.label}
-              </a>
-              <span aria-hidden="true">·</span>
-              <Link href="/library">{profile.build.libraryLabel}</Link>
-            </p>
-            <div className="site-capture">
-              <EmailCapture />
+            <div className="ledger-wrap ledger-compact">
+              <ol className="ledger">
+                {logEntries.map((entry) => (
+                  <li key={`${entry.when}-${entry.label}`}>
+                    <span className="ledger-when">{entry.when}</span>
+                    <span className="ledger-label">{entry.label}</span>
+                    <span className="ledger-text">{entry.text}</span>
+                  </li>
+                ))}
+              </ol>
             </div>
-            <p className="site-muted">{profile.build.libraryMicro}</p>
           </section>
 
-          <section className="site-block rv" id="places" aria-labelledby="places-heading">
+          <section
+            className="site-block rv site-block-bleed"
+            id="places"
+            aria-labelledby="places-heading"
+          >
             <h2 id="places-heading" className="mono-label">
               {profile.places.heading}
             </h2>
             <PlacesMap />
           </section>
 
-          <section className="site-block rv" id="beyond" aria-labelledby="beyond-heading">
-            <h2 id="beyond-heading" className="mono-label">
+          <section className="site-block rv" id="next" aria-labelledby="next-heading">
+            <h2 id="next-heading" className="mono-label">
               {profile.beyond.heading}
             </h2>
-            <p className="body-copy">{profile.beyond.body}</p>
+            <p className="body-copy body-tight">{profile.beyond.body}</p>
           </section>
 
           <footer className="site-block rv site-contact" id="contact">
-            <p className="body-copy">{profile.contact.body}</p>
-            <p className="mono-nav mono-nav-inline">
-              <a className="contact-hello" href={`mailto:${profile.email}`}>
-                {profile.contact.helloLabel}
-              </a>
+            <a className="contact-hello" href={`mailto:${profile.email}`}>
+              {profile.contact.helloLabel}
+            </a>
+            <p className="site-muted site-muted-tight">
+              {profile.location} · mrbilton.com
             </p>
-            <FaqSection />
           </footer>
         </main>
       </RevealOnScroll>

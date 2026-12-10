@@ -1,42 +1,53 @@
-# Design references (founder homepage)
+# Design references (mrbilton personal brand)
 
-Studied in Chromium at **1440×900** and **390×844** (Dec 2026). Screenshots in `/opt/cursor/artifacts/ref-*`. We did not copy code, assets, or text.
+Revisited in Chromium at **1440×900** and **390×844** (Dec 2026). Screenshots in `/opt/cursor/artifacts/ref-*`. We steal patterns, not assets or copy.
 
 ## marclou.com
 
-- **Takeaways:** Tight Geist sans hierarchy; startup rows with name + status pill + one-line proof; first-person copy with **numbers** not adjectives; generous whitespace in a defined content column.
-- **Used on mrbilton:** Geist Sans + Mono stack; Realto as primary venture with a visible **status** string; honest `10+ years` proof line; compact “more projects” list below the focus.
+- **Takeaways:** Geist, extreme brevity, status as proof, venture rows not cards.
+- **Used:** Geist stack; **Now** row with status string; work index below the person, not above.
+- **Pushed past:** Full-bleed **MR / BILTON** stack behind the live name (more scale than Marc’s column).
 
 ## jakub.kr
 
-- **Takeaways:** Narrow index (~644px); **name + grey descriptor** on one row; hover reveals ↗ and extra detail; almost no chrome.
-- **Used:** Index-style links for Rackz / Prokura / Fynteq; row hover arrow and sibling dimming on the roadmap table.
+- **Takeaways:** Narrow index, one-line rows, ↗ on hover, almost no chrome.
+- **Used:** **Work** index + **Now** link row; sibling dim on ledger hover.
+- **Pushed past:** Oversized **hello** as footer CTA (jakub’s email vibe, our scale).
 
 ## lochie.me
 
-- **Takeaways:** Ruled **ledger rows** (when | what | note); playful craft without heavy UI; short lowercase voice.
-- **Used:** Roadmap as a three-column ledger with hairline rules; hover dims other rows.
+- **Takeaways:** Ledger (when | what | note), hairlines, craft in rules not boxes.
+- **Used:** Compact ledger under ventures (MBA, PROSEZ, timeline) with no card UI.
+- **Pushed past:** Single merged **Work** block instead of separate roadmap section.
 
 ## webdesign.kernjosh.com
 
-- **Takeaways:** Display type carries personality; one **memorable headline moment**; motion tied to craft.
-- **Used:** Oversized **Realto** display word as the hero moment (our own layout, not scroll-collage).
+- **Takeaways:** Display type is the brand; motion tied to craft.
+- **Used:** Hero is **typography-first** (not a product logo).
+- **Pushed past:** **Cursor-reactive acid glow** on the name (`HeroSignature`), reduced-motion static accent.
 
 ## www.jhey.dev
 
-- **Takeaways:** Huge name + **mono uppercase micro-labels** (wide letter-spacing); optional live “now” strip.
-- **Used:** Geist Mono for section labels and nav; **live “Now building Realto”** line with Berlin time.
+- **Takeaways:** Huge name, mono labels, live “now” strip, grid atmosphere.
+- **Used:** Mono section labels, **Now building Realto** clock, background grid.
+- **Pushed past:** Stacked ghost **MR BILTON** + interactive foreground name.
 
 ## levels.io
 
-- **Takeaways:** Text-first honesty; inline `·` nav; build-in-public feed aesthetic.
-- **Used:** Top inline nav (`realto · roadmap · library · llms`); plain builder tone in intro copy.
+- **Takeaways:** Builder honesty, inline `·` nav, text-first.
+- **Used:** `now · work · places · hello · library` nav; no FAQ on the page surface.
+- **Pushed past:** Entire page is one confident scroll, fewer than levels’ feed but same tone.
 
 ## balajis.com
 
-- **Takeaways:** Serious, thesis-driven **text-first** publishing; minimal accent on actions only.
-- **Used:** Restrained palette (near-black + one acid accent on the hero band only); FAQ answers stay factual and short.
+- **Takeaways:** Thesis voice, minimal accent, credibility without decoration.
+- **Used:** Factual FAQ kept in JSON-LD / llms only; dark, serious base.
+- **Pushed past:** Acid reserved for **signature moments** (name glow, map pins, handle), not a product band.
 
-## Fonts we dropped
+## Fonts
 
-**Inter Tight** and **Instrument Serif** were replaced after this study. **marclou.com** (closest comp) uses **Geist**, and **jhey.dev** reinforces a **mono accent** for labels and “now” metadata. Geist ships via the `geist` npm package (Vercel license) and `next/font` integration.
+**Geist Sans + Geist Mono** via the `geist` package. Inter Tight / Instrument Serif stay dropped.
+
+## Hero concept (this revision)
+
+**mrbilton is the headline:** ghost **MR BILTON** at max scale, interactive **Bilton** with cursor-lit acid, **mrbilton** mono handle, one-line founder identity. **Realto** is **Now**, not the H1.
