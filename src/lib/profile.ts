@@ -9,6 +9,7 @@ export const profile = {
   siteName: "Bilton",
   brand: "MrBilton",
   handle: "mrbilton",
+  heroLines: ["MR", "BILTON"] as const,
   role: "Founder",
   identityLine: "Founder building AI-native and agentic products.",
   hook: "I build AI-native and agentic products that handle real money and real customers.",
@@ -40,8 +41,8 @@ export const profile = {
     status: "Building since May 2026",
     roleLine: "I am the founder and product owner.",
   },
-  moreProjects: {
-    heading: "More",
+  ventures: {
+    heading: "Ventures",
     items: [
       {
         name: "Rackz",
@@ -145,7 +146,7 @@ export const profile = {
   },
   beyond: {
     heading: "Next",
-    body: "I am leaning more personal over time: more adventure, writing, video, social, and travel. This site will grow with that.",
+    body: "More personal over time. Writing, video, travel. This site grows with it.",
   },
   alumniOf: "FOM University of Applied Sciences",
   building: {

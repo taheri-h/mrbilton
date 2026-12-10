@@ -2231,6 +2231,29 @@ button:focus-visible {
   mask-image: radial-gradient(ellipse 70% 60% at 80% 20%, black, transparent);
 }
 
+.site-ambient {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.55;
+  background:
+    radial-gradient(ellipse 55% 45% at 15% 0%, rgba(212, 255, 74, 0.07), transparent 55%),
+    radial-gradient(ellipse 40% 35% at 90% 85%, rgba(212, 255, 74, 0.04), transparent 50%);
+  animation: ambient-drift 18s ease-in-out infinite alternate;
+}
+
+@keyframes ambient-drift {
+  from {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0.62;
+    transform: scale(1.03);
+  }
+}
+
 .site-shell {
   position: relative;
   z-index: 1;
@@ -2378,11 +2401,16 @@ button:focus-visible {
 .sig-h1 {
   position: relative;
   margin: 0;
-  font-size: clamp(3.5rem, min(16vw, 11vh), 6.75rem);
   font-weight: 700;
-  line-height: 0.95;
-  letter-spacing: -0.05em;
+  line-height: 0.88;
+  letter-spacing: -0.045em;
   max-width: 100%;
+  text-transform: uppercase;
+}
+
+.sig-h1-row {
+  display: block;
+  font-size: clamp(2.75rem, min(12vw, 14vmin), 5.25rem);
 }
 
 .sig-h1-base {
@@ -2707,60 +2735,87 @@ button:focus-visible {
   margin: 1rem 0 0;
 }
 
-.places-live {
-  margin: 0 0 0.5rem;
-  min-height: 1.25rem;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: rgba(245, 243, 239, 0.45);
+.globe-wrap {
+  margin: 0;
 }
 
-.places-map-bold .places-live {
+.globe-live {
+  margin: 0 0 0.65rem;
+  min-height: 1.25rem;
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   color: var(--acid);
 }
 
-.places-svg {
+.globe-stage {
+  position: relative;
   width: 100%;
-  height: auto;
+  max-width: 420px;
+  margin: 0 auto;
+  aspect-ratio: 1;
+  cursor: grab;
+  touch-action: none;
+}
+
+.globe-stage:active {
+  cursor: grabbing;
+}
+
+.globe-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   display: block;
-  border: none;
+}
+
+.globe-hint {
+  margin: 0.65rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(245, 243, 239, 0.32);
+}
+
+.globe-fallback-intro {
+  margin: 0 0 0.75rem;
+  font-size: 0.875rem;
+  color: rgba(245, 243, 239, 0.55);
+}
+
+.globe-fallback-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   border-top: 1px solid var(--border);
+}
+
+.globe-fallback-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.65rem 0;
   border-bottom: 1px solid var(--border);
-  background: rgba(0, 0, 0, 0.35);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
-.places-ocean {
-  fill: rgba(245, 243, 239, 0.03);
+.globe-fallback-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--acid);
+  box-shadow: 0 0 10px rgba(212, 255, 74, 0.55);
 }
 
-.places-dot-grid {
-  fill: rgba(245, 243, 239, 0.08);
-}
-
-.places-pin {
-  fill: var(--acid);
-  stroke: rgba(5, 5, 5, 0.85);
-  stroke-width: 0.15;
-  transition: r 0.15s ease, fill 0.15s ease;
-  cursor: default;
-  outline: none;
-}
-
-.places-pin:focus-visible {
-  stroke: var(--acid);
-  stroke-width: 0.35;
-}
-
-.places-pin-on {
-  fill: #f5f3ef;
-}
-
-.places-halo {
-  fill: rgba(212, 255, 74, 0.12);
-  stroke: none;
-  pointer-events: none;
+.globe-fallback-note {
+  margin: 0.75rem 0 0;
+  font-size: 0.75rem;
+  color: rgba(245, 243, 239, 0.38);
 }
 
 .contact-hello {
@@ -2873,8 +2928,8 @@ button:focus-visible {
     grid-column: 1 / -1;
   }
 
-  .sig-h1 {
-    font-size: clamp(3.25rem, 14vw, 5.25rem);
+  .sig-h1-row {
+    font-size: clamp(2.5rem, 13vw, 4rem);
   }
 }
 
@@ -2883,8 +2938,9 @@ button:focus-visible {
     animation: none;
   }
 
-  .places-pin {
-    transition: none;
+  .site-ambient {
+    animation: none;
+    opacity: 0.5;
   }
 
   .sig-h1-glow {
