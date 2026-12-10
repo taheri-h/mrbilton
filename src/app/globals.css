@@ -2435,7 +2435,7 @@ button:focus-visible {
 }
 
 .sig-handle {
-  margin: 0.35rem 0 0;
+  margin: 0.55rem 0 0;
   font-family: var(--font-mono);
   font-size: 0.75rem;
   letter-spacing: 0.2em;
@@ -2492,6 +2492,113 @@ button:focus-visible {
 .body-tight {
   margin: 0;
   max-width: 28rem;
+}
+
+.next-capture {
+  margin-top: 1.35rem;
+  max-width: 100%;
+}
+
+.next-capture-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.65rem 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.next-capture-prompt,
+.next-capture-label,
+.next-capture-cursor {
+  color: var(--acid);
+  flex-shrink: 0;
+}
+
+.next-capture-input {
+  flex: 1 1 10rem;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  color: var(--fg);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: lowercase;
+  outline: none;
+  padding: 0;
+}
+
+.next-capture-input::placeholder {
+  color: rgba(245, 243, 239, 0.28);
+}
+
+.next-capture-submit {
+  flex-shrink: 0;
+  background: transparent;
+  border: 1px solid rgba(245, 243, 239, 0.2);
+  color: rgba(245, 243, 239, 0.55);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.5rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.next-capture-submit:hover:not(:disabled) {
+  border-color: var(--acid);
+  color: var(--acid);
+}
+
+.next-capture-submit:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.next-capture-hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.next-capture-status {
+  margin: 0.65rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+}
+
+.next-capture-muted {
+  color: rgba(245, 243, 239, 0.35);
+  text-transform: uppercase;
+}
+
+.next-capture-out {
+  display: block;
+  color: rgba(245, 243, 239, 0.72);
+}
+
+.next-capture-mailto {
+  display: inline-block;
+  margin-top: 0.35rem;
+  text-transform: uppercase;
+  color: var(--acid);
+}
+
+.next-capture-row[data-status="done"] .next-capture-cursor {
+  animation: none;
+  opacity: 0.35;
 }
 
 .site-muted-tight {

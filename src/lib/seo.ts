@@ -13,7 +13,7 @@ export const defaultTitle =
   "Bilton (mrbilton): founder building AI-native and agentic products";
 
 export const defaultDescription =
-  "Bilton (mrbilton) builds AI-native and agentic products. Building Realto now. Rackz, Prokura, Fynteq, WAY, TraderWize. Build in public from Germany.";
+  "Bilton (mrbilton) builds AI-native and agentic products. Realto is an AI-native operating system for rental agencies. Rackz, Prokura, Fynteq, WAY, TraderWize. Build in public from Germany.";
 
 export const keywords = [
   "mrbilton",
@@ -55,12 +55,12 @@ export const faqIntro =
 export const faqs = [
   {
     question: "Who is Bilton (mrbilton)?",
-    answer: `Bilton (mrbilton) is a founder building AI-native and agentic products. Founder and product owner of Realto. Also founded Rackz, built WAY as an AI advisory app, led TraderWize in Dubai, and trades as Fynteq in Germany.`,
+    answer: `Bilton (mrbilton) is a founder building AI-native and agentic products. Founder and product owner of Realto. Also founded Rackz, built WAY as an AI advisory app, led TraderWize in Dubai, and runs Fynteq as a fintech agency in Germany.`,
   },
   {
     question: "What is Realto?",
     answer:
-      "Realto is Bilton's AI-native product for rental agencies in Germany. Tenant pre-qualification and inquiries for rental brokers and property managers. Website: https://realto.pro",
+      "Realto is an AI-native operating system for rental agencies in Germany. Tenant pre-qualification and inquiries for Makler and Hausverwaltung. Website: https://realto.pro",
   },
   {
     question: "What is Rackz?",
@@ -74,7 +74,7 @@ export const faqs = [
   },
   {
     question: "What is Fynteq?",
-    answer: `Fynteq is the German sole-trader business Bilton runs his products through. Payment and financial infrastructure in Europe and the US. Website: https://fynteq.com`,
+    answer: `Fynteq is a fintech agency. Payments, automation and AI products for companies in Europe and the US. Website: https://fynteq.com`,
   },
   {
     question: "What is WAY?",

@@ -6,7 +6,7 @@ const filePath = path.join(dataDir, "subscribers.json");
 
 export type SubscriberRecord = {
   email: string;
-  source: "library" | "resource";
+  source: "library" | "resource" | "next";
   resourceSlug?: string;
   resourceSlugs?: string[];
   createdAt: string;

@@ -37,7 +37,7 @@ export const profile = {
     name: "Realto",
     href: "https://realto.pro",
     tagline: "Make every real estate agency AI-native.",
-    line: "Tenant pre-qualification and inquiries for Makler and Hausverwaltung.",
+    line: "AI-native operating system for Makler and Hausverwaltung.",
     status: "Building since May 2026",
     roleLine: "I am the founder and product owner.",
   },
@@ -59,8 +59,8 @@ export const profile = {
       {
         name: "Fynteq",
         href: "https://fynteq.com",
-        status: "Sole trader",
-        line: "My German sole-trader business. I run my products through it.",
+        status: "Fintech agency",
+        line: "Fintech agency. Payments, automation and AI products for companies.",
       },
       {
         name: "WAY",
@@ -83,7 +83,7 @@ export const profile = {
       {
         when: "Now",
         label: "Realto",
-        text: "AI-native backoffice for rental brokers and property managers in Germany. Tenant pre-qualification and inquiries.",
+        text: "AI-native operating system for rental agencies in Germany.",
       },
       {
         when: "2025-2026",
@@ -103,17 +103,12 @@ export const profile = {
       {
         when: "2024-2025",
         label: "Fynteq",
-        text: "German sole-trader business behind my products. Payment and financial infrastructure in Europe and the US.",
+        text: "Fintech agency. Payments, automation and AI products in Europe and the US.",
       },
       {
         when: "2023-2024",
         label: "TraderWize",
         text: "Crypto trading analytics. Product lead in Dubai.",
-      },
-      {
-        when: "2021-2023",
-        label: "MBA",
-        text: "FOM University of Applied Sciences.",
       },
       {
         when: "2015-2020",
@@ -142,13 +137,14 @@ export const profile = {
       { id: "nl", label: "Netherlands", lon: 4.9, lat: 52.37 },
       { id: "frankfurt", label: "Frankfurt", lon: 8.68, lat: 50.11 },
       { id: "dubai", label: "Dubai", lon: 55.27, lat: 25.2 },
+      { id: "miami", label: "Miami", lon: -80.19, lat: 25.76 },
+      { id: "kl", label: "Malaysia", lon: 101.69, lat: 3.14 },
     ],
   },
   beyond: {
     heading: "Next",
     body: "More personal over time. Writing, video, travel. This site grows with it.",
   },
-  alumniOf: "FOM University of Applied Sciences",
   building: {
     github: {
       username: "taheri-h",
@@ -168,7 +164,7 @@ export const organizations = [
     name: "Realto",
     url: "https://realto.pro",
     description:
-      "AI-native product for rental agencies in Germany. Tenant pre-qualification and inquiry handling for Makler and Hausverwaltung.",
+      "AI-native operating system for rental agencies in Germany. Tenant pre-qualification and inquiries for Makler and Hausverwaltung.",
     primary: true,
   },
   {
@@ -187,7 +183,7 @@ export const organizations = [
     name: "Fynteq",
     url: "https://fynteq.com",
     description:
-      "German sole-trader business. Bilton runs his products through Fynteq.",
+      "Fintech agency. Payments, automation and AI products for companies.",
   },
 ] as const;
 
@@ -206,7 +202,7 @@ export const startups: Startup[] = [
     name: "Realto",
     href: "https://realto.pro",
     summary: "Make every real estate agency AI-native.",
-    detail: "Tenant pre-qualification and inquiries for rental agencies in Germany.",
+    detail: "AI-native operating system for rental agencies in Germany.",
     status: "Building, since May 2026",
     metric: "",
   },
@@ -229,7 +225,7 @@ export const startups: Startup[] = [
   {
     name: "Fynteq",
     href: "https://fynteq.com",
-    summary: "Payment and financial infrastructure. Sole trader in Germany.",
+    summary: "Fintech agency. Payments, automation and AI products for companies.",
     status: "Current",
     metric: "",
   },
