@@ -4,6 +4,7 @@ import { EmailCapture } from "@/components/EmailCapture";
 import { FaqSection } from "@/components/FaqSection";
 import { JsonLd } from "@/components/JsonLd";
 import { NowBuilding } from "@/components/NowBuilding";
+import { PlacesMap } from "@/components/PlacesMap";
 import { RevealOnScroll } from "@/components/RevealOnScroll";
 import { Footer, TopBar } from "@/components/SiteChrome";
 import { homePageJsonLd } from "@/lib/json-ld";
@@ -56,7 +57,7 @@ export default function HomePage() {
             <p className="intro-lead">{profile.introLead}</p>
             <p className="intro-proof">{profile.proofLine}</p>
             <nav className="mono-nav" aria-label="Links">
-              <a href={`mailto:${profile.email}`}>Email</a>
+              <a href={`mailto:${profile.email}`}>{profile.contact.helloLabel}</a>
               <span aria-hidden="true">·</span>
               {profile.socials.map((social) => (
                 <a
@@ -121,14 +122,27 @@ export default function HomePage() {
             <ul className="index-list">
               {profile.moreProjects.items.map((item) => (
                 <li key={item.name}>
-                  <a className="index-row" href={item.href} target="_blank" rel="noreferrer">
-                    <span className="index-name">{item.name}</span>
-                    <span className="index-desc">{item.line}</span>
-                    <span className="index-meta">{item.status}</span>
-                    <span className="row-arrow" aria-hidden="true">
-                      ↗
-                    </span>
-                  </a>
+                  {item.href ? (
+                    <a
+                      className="index-row"
+                      href={item.href}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <span className="index-name">{item.name}</span>
+                      <span className="index-desc">{item.line}</span>
+                      <span className="index-meta">{item.status}</span>
+                      <span className="row-arrow" aria-hidden="true">
+                        ↗
+                      </span>
+                    </a>
+                  ) : (
+                    <div className="index-row index-row-static">
+                      <span className="index-name">{item.name}</span>
+                      <span className="index-desc">{item.line}</span>
+                      <span className="index-meta">{item.status}</span>
+                    </div>
+                  )}
                 </li>
               ))}
             </ul>
@@ -156,10 +170,26 @@ export default function HomePage() {
             <p className="site-muted">{profile.build.libraryMicro}</p>
           </section>
 
+          <section className="site-block rv" id="places" aria-labelledby="places-heading">
+            <h2 id="places-heading" className="mono-label">
+              {profile.places.heading}
+            </h2>
+            <PlacesMap />
+          </section>
+
+          <section className="site-block rv" id="beyond" aria-labelledby="beyond-heading">
+            <h2 id="beyond-heading" className="mono-label">
+              {profile.beyond.heading}
+            </h2>
+            <p className="body-copy">{profile.beyond.body}</p>
+          </section>
+
           <footer className="site-block rv site-contact" id="contact">
             <p className="body-copy">{profile.contact.body}</p>
             <p className="mono-nav mono-nav-inline">
-              <a href={`mailto:${profile.email}`}>{profile.email}</a>
+              <a className="contact-hello" href={`mailto:${profile.email}`}>
+                {profile.contact.helloLabel}
+              </a>
             </p>
             <FaqSection />
           </footer>
