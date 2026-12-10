@@ -8,13 +8,15 @@ export function TopBar() {
         {profile.shortName}
       </Link>
       <nav className="mono-nav mono-nav-top" aria-label="Page">
-        <Link href="/#realto">realto</Link>
+        <Link href="/#now">now</Link>
         <span aria-hidden="true">·</span>
-        <Link href="/#roadmap">roadmap</Link>
+        <Link href="/#work">work</Link>
+        <span aria-hidden="true">·</span>
+        <Link href="/#places">places</Link>
+        <span aria-hidden="true">·</span>
+        <Link href="/#contact">hello</Link>
         <span aria-hidden="true">·</span>
         <Link href="/library">library</Link>
-        <span aria-hidden="true">·</span>
-        <Link href="/llms.txt">llms</Link>
       </nav>
     </header>
   );

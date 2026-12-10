@@ -14,13 +14,17 @@ export function PlacesMap() {
   const titleId = useId();
   const [active, setActive] = useState<string | null>(null);
   const { places } = profile;
+  const activeLabel =
+    places.points.find((p) => p.id === active)?.label ?? places.intro;
 
   return (
-    <figure className="places-map" aria-labelledby={titleId}>
+    <figure className="places-map places-map-bold" aria-labelledby={titleId}>
       <figcaption id={titleId} className="visually-hidden">
         {places.heading}: {places.intro}
       </figcaption>
-      <p className="places-intro">{places.intro}</p>
+      <p className="places-live" aria-live="polite">
+        {activeLabel}
+      </p>
       <svg
         className="places-svg"
         viewBox="0 0 100 50"
@@ -31,11 +35,11 @@ export function PlacesMap() {
         <defs>
           <pattern
             id="places-dots"
-            width="2"
-            height="2"
+            width="1.6"
+            height="1.6"
             patternUnits="userSpaceOnUse"
           >
-            <circle cx="0.35" cy="0.35" r="0.22" className="places-dot-grid" />
+            <circle cx="0.28" cy="0.28" r="0.18" className="places-dot-grid" />
           </pattern>
         </defs>
         <rect
@@ -58,41 +62,28 @@ export function PlacesMap() {
               onFocus={() => setActive(point.id)}
               onBlur={() => setActive(null)}
             >
+              {on ? (
+                <circle
+                  cx={x}
+                  cy={y}
+                  r={2.2}
+                  className="places-halo"
+                  aria-hidden="true"
+                />
+              ) : null}
               <circle
                 cx={x}
                 cy={y}
-                r={on ? 1.1 : 0.75}
+                r={on ? 1.05 : 0.65}
                 className={on ? "places-pin places-pin-on" : "places-pin"}
                 tabIndex={0}
                 role="button"
                 aria-label={point.label}
               />
-              {on ? (
-                <text
-                  x={x}
-                  y={y - 2.2}
-                  textAnchor="middle"
-                  className="places-label"
-                >
-                  {point.label}
-                </text>
-              ) : null}
             </g>
           );
         })}
       </svg>
-      <ul className="places-legend" aria-hidden="true">
-        {places.points.map((point) => (
-          <li
-            key={point.id}
-            className={
-              active === point.id ? "places-legend-item is-on" : "places-legend-item"
-            }
-          >
-            {point.label}
-          </li>
-        ))}
-      </ul>
     </figure>
   );
 }

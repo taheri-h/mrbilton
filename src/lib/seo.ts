@@ -10,16 +10,19 @@ export function getSiteUrl(): string {
 export const siteName = profile.siteName;
 
 export const defaultTitle =
-  "Bilton Taheri | Founder of Realto | AI-native PropTech";
+  "Bilton Taheri (mrbilton): founder building AI-native and agentic products";
 
 export const defaultDescription =
-  "Bilton Taheri is the founder of Realto, an AI-native PropTech product for rental agencies in Germany. Tenant pre-qualification, agentic workflows for Makler and Hausverwaltung, plus Rackz, WAY, Fynteq, and TraderWize. Build in public.";
+  "Bilton Taheri (mrbilton) is a founder building AI-native and agentic products. Building Realto now. Ventures include Rackz, Prokura, Fynteq, WAY, and TraderWize. Build in public from Germany.";
 
 export const keywords = [
   "Bilton Taheri",
+  "mrbilton",
+  "MrBilton",
   "Bilton Taheri founder",
   "founder",
-  "founder of Realto",
+  "AI-native founder",
+  "agentic products",
   "Realto",
   "AI-native",
   "agentic",
@@ -53,7 +56,7 @@ export const faqIntro =
 export const faqs = [
   {
     question: "Who is Bilton Taheri?",
-    answer: `${profile.fullName} is the founder of Realto and builds AI-native and agentic products. He is founder and product owner at Realto. He also founded Rackz, built WAY as an AI advisory app, led TraderWize in Dubai, and trades as Fynteq in Germany.`,
+    answer: `${profile.fullName} (mrbilton) is a founder building AI-native and agentic products. He is founder and product owner of Realto. He also founded Rackz, built WAY as an AI advisory app, led TraderWize in Dubai, and trades as Fynteq in Germany.`,
   },
   {
     question: "What is Realto?",
