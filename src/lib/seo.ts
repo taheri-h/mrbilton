@@ -13,11 +13,12 @@ export const defaultTitle =
   "Bilton Taheri | Founder of Realto | AI-native PropTech";
 
 export const defaultDescription =
-  "Bilton Taheri is the founder of Realto, an AI-native product for rental agencies in Germany. Tenant pre-qualification, inquiries, and agentic workflows for Makler and Hausverwaltung.";
+  "Bilton Taheri is the founder of Realto, an AI-native PropTech product for rental agencies in Germany. Tenant pre-qualification, agentic workflows for Makler and Hausverwaltung, plus Rackz, WAY, Fynteq, and TraderWize. Build in public.";
 
 export const keywords = [
   "Bilton Taheri",
   "Bilton Taheri founder",
+  "founder",
   "founder of Realto",
   "Realto",
   "AI-native",
@@ -25,16 +26,22 @@ export const keywords = [
   "agentic AI",
   "PropTech",
   "PropTech Germany",
-  "AI for rental agencies",
+  "KI für Makler",
+  "KI für Hausverwaltung",
+  "Hausverwaltung",
+  "Immobilienmakler",
   "tenant pre-qualification",
   "Mietinteressenten Vorqualifizierung",
-  "Immobilienmakler KI",
-  "Hausverwaltung KI",
-  "Maklersoftware",
   "Rackz",
-  "Prokura",
+  "getrackz",
+  "Stripe payment monitoring",
+  "WAY",
+  "WAY AI advisory",
+  "AI advisory app",
   "Fynteq",
-  "AI agents",
+  "TraderWize",
+  "Prokura",
+  "build in public",
   "payments",
 ];
 
@@ -46,7 +53,7 @@ export const faqIntro =
 export const faqs = [
   {
     question: "Who is Bilton Taheri?",
-    answer: `${profile.fullName} is the founder of Realto and builds AI-native and agentic products. He is founder and product owner at Realto. He also founded Rackz and Prokura and trades as Fynteq in Germany for payment infrastructure work.`,
+    answer: `${profile.fullName} is the founder of Realto and builds AI-native and agentic products. He is founder and product owner at Realto. He also founded Rackz, built WAY as an AI advisory app, led TraderWize in Dubai, and trades as Fynteq in Germany.`,
   },
   {
     question: "What is Realto?",
@@ -56,7 +63,7 @@ export const faqs = [
   {
     question: "What is Rackz?",
     answer:
-      "Rackz monitors Stripe payment health and failed-payment recovery for SaaS and ecommerce. Website: https://getrackz.com",
+      "Rackz is Stripe payment monitoring and failed-payment recovery for SaaS and ecommerce. Website: https://getrackz.com",
   },
   {
     question: "What is Prokura?",
@@ -65,7 +72,17 @@ export const faqs = [
   },
   {
     question: "What is Fynteq?",
-    answer: `Fynteq is the German sole-trader business ${profile.fullName} trades as. It focuses on payment and financial infrastructure across Stripe, Stripe Connect, PayPal, Adyen, Mollie, SEPA, and DATEV. Products include Rackz, WAY, TraderWize, eFinder, and DinuPay. Website: https://fynteq.com`,
+    answer: `Fynteq is the German sole-trader business ${profile.fullName} runs his products through. Payment and financial infrastructure in Europe and the US. Website: https://fynteq.com`,
+  },
+  {
+    question: "What is WAY?",
+    answer:
+      "WAY is an AI advisory app Bilton Taheri built in San Francisco in 2025.",
+  },
+  {
+    question: "What is TraderWize?",
+    answer:
+      "TraderWize is a crypto trading analytics product. Bilton Taheri was product lead in Dubai, 2023-2024.",
   },
 ] as const;
 

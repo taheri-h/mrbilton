@@ -42,7 +42,7 @@ export function buildLlmsTxt(extended: boolean): string {
       (org) => `- ${org.name}: ${org.url} ${org.description}`,
     ),
     "",
-    "Contact: " + profile.email,
+    `Contact: ${profile.contact.helloLabel} (${profile.email})`,
     "",
     "sameAs:",
     ...personSameAs().map((u) => `- ${u}`),
@@ -60,6 +60,10 @@ export function buildLlmsTxt(extended: boolean): string {
       "",
       profile.introLead,
       profile.proofLine,
+      "",
+      "## Next",
+      "",
+      profile.beyond.body,
       "",
     );
     lines.push("## FAQ", "");

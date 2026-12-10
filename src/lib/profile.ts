@@ -16,7 +16,8 @@ export const profile = {
   country: "Germany",
   countryCode: "DE",
   location: "Germany",
-  email: "hello@mrbilton.com",
+  /** Real inbox for contact, JSON-LD, and llms.txt */
+  email: "biltontaheri@gmail.com",
   photo: {
     src: "/bilton.jpg",
     alt: "Bilton Taheri, founder of Realto",
@@ -44,19 +45,31 @@ export const profile = {
         name: "Rackz",
         href: "https://getrackz.com",
         status: "Since 2025",
-        line: "Stripe payment monitoring and failed-payment recovery.",
+        line: "Stripe payment monitoring and failed-payment recovery for SaaS and shops.",
       },
       {
         name: "Prokura",
         href: "https://prokura.network",
         status: "Building",
-        line: "Delegated payment authority for AI agents.",
+        line: "Delegated payment authority for AI agents. Germany first, then the EU.",
       },
       {
         name: "Fynteq",
         href: "https://fynteq.com",
         status: "Sole trader",
-        line: "My payment studio in Germany. Rackz, WAY, TraderWize, eFinder, DinuPay.",
+        line: "My German sole-trader business. I run my products through it.",
+      },
+      {
+        name: "WAY",
+        href: null,
+        status: "2025",
+        line: "An AI advisory app. Built in San Francisco.",
+      },
+      {
+        name: "TraderWize",
+        href: null,
+        status: "2023-2024",
+        line: "Crypto trading analytics. Product lead in Dubai.",
       },
     ],
   },
@@ -67,32 +80,32 @@ export const profile = {
       {
         when: "Now",
         label: "Realto",
-        text: "AI-native backoffice for rental brokers and property managers in Germany.",
-      },
-      {
-        when: "2026",
-        label: "Founders Foundation",
-        text: "Startup School Batch #20 and Founders Lab member.",
+        text: "AI-native backoffice for rental brokers and property managers in Germany. Tenant pre-qualification and inquiries.",
       },
       {
         when: "2025-2026",
         label: "Prokura",
-        text: "Delegated payment authority for AI agents.",
+        text: "Delegated payment authority for AI agents. Auditing and verification for agentic payments.",
       },
       {
         when: "2025",
-        label: "WAY and Rackz",
-        text: "WAY in San Francisco. Rackz for Stripe payment health and recovery.",
+        label: "WAY",
+        text: "An AI advisory app. Built in San Francisco.",
+      },
+      {
+        when: "2025",
+        label: "Rackz",
+        text: "Stripe payment monitoring and failed-payment recovery. getrackz.com.",
       },
       {
         when: "2024-2025",
         label: "Fynteq",
-        text: "Payment and financial infrastructure for startups in Europe and the US.",
+        text: "German sole-trader business behind my products. Payment and financial infrastructure in Europe and the US.",
       },
       {
         when: "2023-2024",
         label: "TraderWize",
-        text: "Product lead for crypto trading analytics in Dubai.",
+        text: "Crypto trading analytics. Product lead in Dubai.",
       },
       {
         when: "2021-2023",
@@ -116,6 +129,22 @@ export const profile = {
   },
   contact: {
     body: "Germany. Say hi anytime.",
+    helloLabel: "hello",
+  },
+  places: {
+    heading: "Places",
+    intro: "Where I have lived, worked, or built.",
+    points: [
+      { id: "socal", label: "Southern California", lon: -117.8, lat: 33.7 },
+      { id: "sf", label: "San Francisco", lon: -122.42, lat: 37.77 },
+      { id: "nl", label: "Netherlands", lon: 4.9, lat: 52.37 },
+      { id: "frankfurt", label: "Frankfurt", lon: 8.68, lat: 50.11 },
+      { id: "dubai", label: "Dubai", lon: 55.27, lat: 25.2 },
+    ],
+  },
+  beyond: {
+    heading: "Next",
+    body: "I am leaning more personal over time: more adventure, writing, video, social, and travel. This site will grow with that.",
   },
   alumniOf: "FOM University of Applied Sciences",
   building: {
@@ -144,7 +173,7 @@ export const organizations = [
     name: "Rackz",
     url: "https://getrackz.com",
     description:
-      "Stripe payment health and revenue recovery for SaaS and ecommerce.",
+      "Stripe payment monitoring and failed-payment recovery for SaaS and ecommerce.",
   },
   {
     name: "Prokura",
@@ -156,7 +185,7 @@ export const organizations = [
     name: "Fynteq",
     url: "https://fynteq.com",
     description:
-      "German sole-trader business. Payment and financial infrastructure behind Rackz, WAY, TraderWize, eFinder, and DinuPay.",
+      "German sole-trader business. Bilton Taheri runs his products through Fynteq.",
   },
 ] as const;
 
@@ -205,9 +234,8 @@ export const startups: Startup[] = [
   {
     name: "WAY",
     href: null,
-    summary:
-      "A financial product that turned financial data into personalized guidance.",
-    detail: "2025, San Francisco.",
+    summary: "An AI advisory app.",
+    detail: "Built in San Francisco, 2025.",
     status: "Earlier",
     metric: "",
     earlier: true,
@@ -215,8 +243,8 @@ export const startups: Startup[] = [
   {
     name: "TraderWize",
     href: null,
-    summary: "Crypto trading analytics.",
-    detail: "2023-2024.",
+    summary: "Crypto trading analytics product.",
+    detail: "Product lead in Dubai, 2023-2024.",
     status: "Earlier",
     metric: "",
     earlier: true,
