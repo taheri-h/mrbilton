@@ -9,13 +9,9 @@ export function TopBar() {
       </Link>
       <nav className="mono-nav mono-nav-top" aria-label="Page">
         <Link href="/#now">now</Link>
-        <span aria-hidden="true">·</span>
         <Link href="/#work">work</Link>
-        <span aria-hidden="true">·</span>
         <Link href="/#places">places</Link>
-        <span aria-hidden="true">·</span>
         <Link href="/#contact">hello</Link>
-        <span aria-hidden="true">·</span>
         <Link href="/library">library</Link>
       </nav>
     </header>

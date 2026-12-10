@@ -2298,8 +2298,15 @@ button:focus-visible {
   margin: 0 0 1.25rem;
 }
 
-.mono-nav-top span {
-  color: rgba(245, 243, 239, 0.25);
+.mono-nav-top {
+  justify-content: flex-end;
+}
+
+.mono-nav-top a:not(:last-child)::after {
+  content: "·";
+  margin-left: 0.55rem;
+  color: rgba(245, 243, 239, 0.28);
+  pointer-events: none;
 }
 
 .mono-label {
@@ -2418,7 +2425,31 @@ button:focus-visible {
 }
 
 .hero-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.55rem;
   margin-top: 1.35rem;
+}
+
+.hero-links-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.85rem;
+  margin: 0;
+}
+
+.hero-links-row a:not(:last-child)::after {
+  content: "·";
+  margin-left: 0.55rem;
+  color: rgba(245, 243, 239, 0.28);
+  pointer-events: none;
+}
+
+.hero-links-social a + a::before {
+  content: none;
+  margin: 0;
 }
 
 .site-photo {
@@ -2784,6 +2815,27 @@ button:focus-visible {
 
 .site-shell .min-faq .faq-intro {
   display: none;
+}
+
+@media (max-width: 520px) {
+  .site-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.7rem;
+  }
+
+  .mono-nav-top {
+    justify-content: flex-start;
+    width: 100%;
+    font-size: 0.625rem;
+    letter-spacing: 0.1em;
+    gap: 0.4rem 0;
+    row-gap: 0.45rem;
+  }
+
+  .mono-nav-top a:not(:last-child)::after {
+    margin-left: 0.45rem;
+  }
 }
 
 @media (max-width: 720px) {

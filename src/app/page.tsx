@@ -42,21 +42,23 @@ export default function HomePage() {
               width={profile.photo.width}
               height={profile.photo.height}
             />
-            <nav className="mono-nav hero-links" aria-label="Links">
-              <a href={`mailto:${profile.email}`}>{profile.contact.helloLabel}</a>
-              <span aria-hidden="true">·</span>
-              <Link href="/library">library</Link>
-              <span aria-hidden="true">·</span>
-              {profile.socials.map((social) => (
-                <a
-                  key={social.href}
-                  href={social.href}
-                  target="_blank"
-                  rel="me noreferrer"
-                >
-                  {social.label}
-                </a>
-              ))}
+            <nav className="hero-links" aria-label="Links">
+              <p className="hero-links-row mono-nav">
+                <a href={`mailto:${profile.email}`}>{profile.contact.helloLabel}</a>
+                <Link href="/library">library</Link>
+              </p>
+              <p className="hero-links-row mono-nav hero-links-social">
+                {profile.socials.map((social) => (
+                  <a
+                    key={social.href}
+                    href={social.href}
+                    target="_blank"
+                    rel="me noreferrer"
+                  >
+                    {social.label}
+                  </a>
+                ))}
+              </p>
             </nav>
           </header>
 
